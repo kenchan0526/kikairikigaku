@@ -31,6 +31,21 @@ describe('頻出表データ整合性・検索検証', () => {
     expect(
       filterReferenceTable(tDamping, '臨界減衰').matchedRowIndices
     ).toEqual([2]);
+
+    const tForced = REFERENCE_TABLES.find((t) => t.id === 'ref-forced-1dof')!;
+    expect(filterReferenceTable(tForced, '防振').matchedRowIndices).toEqual([
+      2,
+    ]);
+
+    const tRotor = REFERENCE_TABLES.find((t) => t.id === 'ref-rotor-speed')!;
+    expect(
+      filterReferenceTable(tRotor, '自動調心').matchedRowIndices
+    ).toEqual([3]);
+
+    const t2dof = REFERENCE_TABLES.find((t) => t.id === 'ref-2dof-absorber')!;
+    expect(
+      filterReferenceTable(t2dof, '最適同調').matchedRowIndices
+    ).toEqual([2]);
   });
 
   it('referenceTablesData.tsx に未変換の生テキスト数式（ドル記法）が残っていない', () => {

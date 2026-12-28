@@ -34,7 +34,14 @@ export interface ReferenceTablesPageProps {
   onBackToStudy: () => void;
 }
 
-const QUICK_SEARCH_CHIPS = ['円柱', '棒', '不足減衰', '臨界減衰', '過減衰'];
+const QUICK_SEARCH_CHIPS = [
+  '円柱',
+  '不足減衰',
+  '防振',
+  '自動調心',
+  '最適同調',
+  '最適減衰',
+];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -537,7 +544,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="キーワード・条件を検索（例：円柱, 棒, 不足減衰, 臨界減衰）"
+              placeholder="キーワード・条件を検索（例：円柱, 不足減衰, 防振, 自動調心, 最適同調）"
               aria-label="頻出表クイック検索"
               className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
             />

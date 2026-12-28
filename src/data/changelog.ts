@@ -19,6 +19,48 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '2.0.0',
+    date: '2026-12-29',
+    title: '全7章（演習82問＋一問一答21問）および横断ビュー完全版を収録',
+    changes: [
+      {
+        category: 'feature',
+        text: '第2〜6章の演習問題74問（中間問題集・期末問題集の全問）と専用インラインSVG図解、検算用純粋関数群（ch2〜ch6Calculations.ts）を実装',
+      },
+      {
+        category: 'feature',
+        text: '第7章に重要用語・基礎計算・事前配布参考資料確認の一問一答21問（g7-1〜g7-21）を収録',
+      },
+      {
+        category: 'improve',
+        text: '公式シート・再現性ステップ解法（全6分野）・頻出表（全6表）を完全版化し、ダンカレー公式および動吸振器の最適減衰公式の表記を講義資料準拠へ統一',
+      },
+      {
+        category: 'fix',
+        text: 'GlossaryCard の種別ラベルを「参考資料・分類」へ更新し、問題集・配布解答集間の誤記・食い違い箇所を各問の注記ボックスで明確化',
+      },
+    ],
+  },
+  {
+    version: '1.2.0',
+    date: '2026-12-29',
+    title: '第1章「機械の力学モデル化・運動方程式」全8問・SVG図解を収録',
+    changes: [
+      {
+        category: 'feature',
+        text: '第1章の解法マニュアルを4ステップへ拡充し、中間問題集 第1章（問1-1〜問1-8）の完全ステップ解説を収録',
+      },
+      {
+        category: 'feature',
+        text: '全8問＋問1-1解答用のインラインSVG図解9種（横長図はスマホ横スクロール対応）を実装',
+      },
+      {
+        category: 'improve',
+        text: '目次・検索カタログ・復習リストに問1-1〜1-8を登録し、Vitestによるエネルギ検算テストと原本表記差異の注記を追加',
+      },
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-29',
     title: '機械力学バージョン初期セットアップ＆全7章構成を構築',
