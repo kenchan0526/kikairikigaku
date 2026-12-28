@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { MathTex } from '../components/common/MathTex';
 
-export type ReferenceTableCategoryId = 'basics' | 'materials';
+export type ReferenceTableCategoryId = 'modeling' | 'vibration';
 
 export interface ReferenceTableCategoryMeta {
   id: ReferenceTableCategoryId;
@@ -13,15 +13,15 @@ export interface ReferenceTableCategoryMeta {
 
 export const REFERENCE_TABLE_CATEGORIES: ReferenceTableCategoryMeta[] = [
   {
-    id: 'basics',
-    label: '基礎・単位換算（サンプル）',
+    id: 'modeling',
+    label: '力学モデル・慣性モーメント',
     badgeBgClass: 'bg-navy-800',
     borderClass: 'border-navy-800',
     accentTextClass: 'text-navy-900',
   },
   {
-    id: 'materials',
-    label: '係数・材料表（サンプル）',
+    id: 'vibration',
+    label: '振動分類・応答形式',
     badgeBgClass: 'bg-emerald-700',
     borderClass: 'border-emerald-700',
     accentTextClass: 'text-emerald-950',
@@ -113,76 +113,100 @@ export function filterReferenceTable(
 }
 
 /**
- * 頻出数表データ（サンプル3表）
- * クイック検索用のチップ文字列（ReferenceTablesPage.tsx の QUICK_SEARCH_CHIPS）と合わせて置き換えてください。
+ * 機械力学 頻出数表・特性一覧（問題集・試験参考資料準拠）
+ * クイック検索用のチップ文字列（ReferenceTablesPage.tsx の QUICK_SEARCH_CHIPS）と同期すること。
  */
 export const REFERENCE_TABLES: ReferenceTableDef[] = [
   {
-    id: 'ref-sample-1',
+    id: 'ref-inertia',
     numberCircle: '①',
-    category: 'basics',
-    title: '【サンプル】設計係数・安全率表',
-    sourceBadge: 'テンプレート例',
-    keywords: ['係数', '安全率', '条件A', '条件B'],
+    category: 'modeling',
+    title: '代表的な剛体の慣性モーメント一覧',
+    sourceBadge: '問題集記載値',
+    keywords: ['慣性モーメント', '円板', '円柱', '棒', '質点', 'I', 'J'],
     headers: [
-      { label: '条件区分', align: 'left' },
-      { label: <>係数 <MathTex tex="K" /></>, align: 'center' },
+      { label: '対象剛体', align: 'left' },
+      { label: '回転軸の位置', align: 'left' },
+      { label: '慣性モーメント', align: 'center' },
       { label: '備考', align: 'left' },
     ],
     rows: [
       {
-        cells: ['条件A（標準）', '1.25', '通常環境での設計値'],
-        searchText: '条件A 標準 1.25',
-      },
-      {
-        cells: ['条件B（厳しい環境）', '1.80', '衝撃・変動あり'],
-        searchText: '条件B 厳しい 1.80 衝撃',
+        cells: [
+          '均質な円板・円柱（質量 M, 半径 R）',
+          '重心周り',
+          <MathTex tex="\frac{1}{2}MR^2" />,
+          '問題集 問1-4〜1-7, 問2-2 等で明記',
+        ],
+        searchText: '均質な円板 円柱 重心周り 1/2 MR^2 mr^2/2',
         highlightImportant: true,
       },
+      {
+        cells: [
+          '一様な棒（質量 m, 長さ L）',
+          '端点周り',
+          <MathTex tex="\frac{1}{3}mL^2" />,
+          '中間問題集 問2-15 で明記',
+        ],
+        searchText: '一様な棒 端点周り 1/3 mL^2 mL^2/3',
+      },
+      {
+        cells: [
+          '質点（質量 m, 支点からの距離 l）',
+          '支点周り',
+          <MathTex tex="ml^2" />,
+          '中間問題集 問2-16 で明記',
+        ],
+        searchText: '質点 支点周り ml^2',
+      },
     ],
   },
   {
-    id: 'ref-sample-2',
+    id: 'ref-damping',
     numberCircle: '②',
-    category: 'basics',
-    title: '【サンプル】SI 接頭辞・単位換算表',
-    sourceBadge: '共通基礎',
-    keywords: ['SI', '換算', 'MPa', 'kN', 'mm'],
+    category: 'vibration',
+    title: '減衰比 ζ による1自由度自由振動の分類',
+    sourceBadge: '事前配布参考資料',
+    keywords: ['減衰比', '不減衰', '不足減衰', '臨界減衰', '過減衰', '自由振動'],
     headers: [
-      { label: '接頭辞', align: 'left' },
-      { label: '記号', align: 'center' },
-      { label: '倍率', align: 'center' },
+      { label: '分類', align: 'left' },
+      { label: <>減衰比 <MathTex tex="\zeta" /> の条件</>, align: 'center' },
+      { label: '変位応答の一般解', align: 'left' },
     ],
     rows: [
-      { cells: ['メガ', 'M', <MathTex tex="10^6" />], searchText: 'メガ M 10^6 MPa' },
-      { cells: ['キロ', 'k', <MathTex tex="10^3" />], searchText: 'キロ k 10^3 kN' },
-      { cells: ['ミリ', 'm', <MathTex tex="10^{-3}" />], searchText: 'ミリ m 10^-3 mm' },
-      { cells: ['マイクロ', 'μ', <MathTex tex="10^{-6}" />], searchText: 'マイクロ μ 10^-6 μm' },
-    ],
-  },
-  {
-    id: 'ref-sample-3',
-    numberCircle: '③',
-    category: 'materials',
-    title: '【サンプル】材料特性一覧（大規模表レイアウト例）',
-    sourceBadge: 'テンプレート例',
-    isLargeTable: true,
-    keywords: ['材料', 'S45C', 'SS400', 'SUS304', 'ヤング率'],
-    leadNotes: (
-      <p className="text-xs print:text-[7.2pt] text-slate-600">
-        ※<code>isLargeTable: true</code> を設定した表は、A4複数ページにまたがると見出し行が自動繰り返しされます。
-      </p>
-    ),
-    headers: [
-      { label: '材料記号', align: 'left' },
-      { label: '種類', align: 'left' },
-      { label: <>ヤング率 <MathTex tex="E" /> [GPa]</>, align: 'center' },
-      { label: '備考', align: 'left' },
-    ],
-    rows: [
-      { cells: ['SS400', '一般構造用圧延鋼材', '206', 'サンプル値'], searchText: 'SS400 鋼 206' },
-      { cells: ['S45C', '機械構造用炭素鋼', '205', 'サンプル値'], searchText: 'S45C 炭素鋼 205' },
-      { cells: ['SUS304', 'ステンレス鋼', '193', 'サンプル値'], searchText: 'SUS304 ステンレス 193' },
+      {
+        cells: [
+          '不減衰',
+          <MathTex tex="\zeta = 0" />,
+          <MathTex tex="x = a\cos\omega_n t + b\sin\omega_n t" />,
+        ],
+        searchText: '不減衰 0 cos sin',
+      },
+      {
+        cells: [
+          '不足減衰（減衰振動）',
+          <MathTex tex="0 < \zeta < 1" />,
+          <MathTex tex="x = e^{-\zeta\omega_n t}\left(a\cos\omega_d t + b\sin\omega_d t\right)" />,
+        ],
+        searchText: '不足減衰 減衰振動 0<ζ<1 ωd',
+        highlightImportant: true,
+      },
+      {
+        cells: [
+          '臨界減衰',
+          <MathTex tex="\zeta = 1" />,
+          <MathTex tex="x = (A + Bt)e^{-\omega_n t}" />,
+        ],
+        searchText: '臨界減衰 ζ=1',
+      },
+      {
+        cells: [
+          '過減衰',
+          <MathTex tex="\zeta > 1" />,
+          <MathTex tex="x = Ae^{\lambda_1 t} + Be^{\lambda_2 t}" />,
+        ],
+        searchText: '過減衰 ζ>1 λ1 λ2',
+      },
     ],
   },
 ];

@@ -1,5 +1,90 @@
-import type { SearchCatalogEntry } from '../types/content';
+import type { ChapterId, SearchCatalogEntry } from '../types/content';
 import { CHAPTERS_META } from './chaptersMeta';
+
+const CHAPTER_MANUAL_KEYWORDS: Record<ChapterId, string[]> = {
+  ch1: [
+    'モデル化',
+    '運動方程式',
+    'ラグランジュ',
+    '等価質量',
+    '等価剛性',
+    '運動エネルギ',
+    'ポテンシャルエネルギ',
+    '散逸エネルギ',
+    '剛体',
+    'ばね',
+    'ダンパ',
+  ],
+  ch2: [
+    '1自由度',
+    '自由振動',
+    '不減衰',
+    '減衰',
+    '固有角振動数',
+    '固有振動数',
+    '特性方程式',
+    '減衰比',
+    '対数減衰率',
+    '不足減衰',
+    '臨界減衰',
+    '過減衰',
+  ],
+  ch3: [
+    '調和外力',
+    '強制振動',
+    '強制変位',
+    '振幅倍率',
+    '位相遅れ',
+    '共振',
+    '任意外力',
+    'インパルス',
+    'ステップ応答',
+    'たたみ込み積分',
+    '振動伝達率',
+    '振動力の伝達',
+  ],
+  ch4: [
+    '回転体',
+    '回転軸',
+    'ふれまわり',
+    '危険速度',
+    '偏心',
+    '静不つり合い',
+    '偶不つり合い',
+    '動つり合わせ',
+    '2面修正',
+    'ダンカレー',
+  ],
+  ch5: [
+    '2自由度',
+    '自由振動',
+    '行列形式',
+    '振動数方程式',
+    '固有モード',
+    '直交性',
+    '初期値問題',
+    '連成',
+  ],
+  ch6: [
+    '2自由度',
+    '強制振動',
+    '共振曲線',
+    '反共振',
+    '動吸振器',
+    '定点理論',
+    '最適同調',
+    '最適減衰',
+  ],
+  ch7: [
+    '一問一答',
+    '重要用語',
+    '基礎公式',
+    '暗記',
+    '演習モード',
+    '定義',
+    '単位',
+  ],
+};
 
 function buildManualEntries(): SearchCatalogEntry[] {
   const entries: SearchCatalogEntry[] = [];
@@ -15,7 +100,13 @@ function buildManualEntries(): SearchCatalogEntry[] {
         title: item.label,
         kind: 'manual',
         tags: ['解法マニュアル'],
-        keywords: [ch.title, item.label, item.shortLabel],
+        keywords: [
+          ch.title,
+          ch.subtitle,
+          item.label,
+          item.shortLabel,
+          ...CHAPTER_MANUAL_KEYWORDS[ch.id],
+        ],
         isReviewable: false,
       });
     }
@@ -25,75 +116,10 @@ function buildManualEntries(): SearchCatalogEntry[] {
 
 /**
  * 全章横断インクリメンタル検索 ＆ 復習リスト用カタログ
- * 問題・語句を追加したら、必ずここにもエントリを追加してください。
+ * 問題・一問一答カードを追加したら、必ずここにもエントリを追加してください。
  */
 export const SEARCH_CATALOG: SearchCatalogEntry[] = [
   ...buildManualEntries(),
-  {
-    id: 'q1-1',
-    chapterId: 'ch1',
-    chapterLabel: '第1章',
-    chapterShortTitle: '計算サンプル',
-    badgeBgClass: 'bg-navy-800',
-    numberLabel: '問1-1',
-    title: '基本的な計算手順（図解付きサンプル）',
-    kind: 'problem',
-    tags: ['基本計算', 'SVG図解'],
-    keywords: ['応力', '荷重', '断面積', 'サンプル', 'MPa'],
-    isReviewable: true,
-  },
-  {
-    id: 'q1-2',
-    chapterId: 'ch1',
-    chapterLabel: '第1章',
-    chapterShortTitle: '計算サンプル',
-    badgeBgClass: 'bg-navy-800',
-    numberLabel: '問1-2',
-    title: '条件分岐・2パターン並記サンプル（偶奇パターン）',
-    kind: 'problem',
-    tags: ['分岐例', '2パターン'],
-    keywords: ['偶奇', '安全率', 'PatternTable', '学籍番号'],
-    isReviewable: true,
-  },
-  {
-    id: 'g2-1',
-    chapterId: 'ch2',
-    chapterLabel: '第2章',
-    chapterShortTitle: '語句サンプル',
-    badgeBgClass: 'bg-purple-700',
-    numberLabel: '[2-1]',
-    title: '重要用語の定義（暗記サンプル）',
-    kind: 'glossary',
-    tags: ['語句暗記'],
-    keywords: ['定義', '用語', '暗記'],
-    isReviewable: true,
-  },
-  {
-    id: 'g2-2',
-    chapterId: 'ch2',
-    chapterLabel: '第2章',
-    chapterShortTitle: '語句サンプル',
-    badgeBgClass: 'bg-purple-700',
-    numberLabel: '[2-2]',
-    title: '単位換算・基礎計算（計算サンプル）',
-    kind: 'glossary',
-    tags: ['基礎計算'],
-    keywords: ['SI単位', '換算', 'MPa', 'Pa'],
-    isReviewable: true,
-  },
-  {
-    id: 'g2-3',
-    chapterId: 'ch2',
-    chapterLabel: '第2章',
-    chapterShortTitle: '語句サンプル',
-    badgeBgClass: 'bg-purple-700',
-    numberLabel: '[2-3]',
-    title: '数表の読み取り（表引きサンプル）',
-    kind: 'glossary',
-    tags: ['表引き'],
-    keywords: ['数表', '係数', '安全率'],
-    isReviewable: true,
-  },
 ];
 
 export function findCatalogEntryById(

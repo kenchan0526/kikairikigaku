@@ -16,7 +16,11 @@ describe('目次・検索カタログ整合性', () => {
   });
 
   it('searchCatalog がキーワードで該当項目を返す', () => {
-    expect(searchCatalog('応力').some((e) => e.id === 'q1-1')).toBe(true);
-    expect(searchCatalog('SI単位').some((e) => e.id === 'g2-2')).toBe(true);
+    expect(searchCatalog('ラグランジュ').some((e) => e.id === 'ch1-flow')).toBe(
+      true
+    );
+    expect(searchCatalog('危険速度').some((e) => e.id === 'ch4-flow')).toBe(
+      true
+    );
   });
 });

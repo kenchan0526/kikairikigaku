@@ -33,8 +33,8 @@ export interface StepGuidePageProps {
 }
 
 /**
- * 再現性ステップ解法まとめ（完全版・全8分野・A4印刷対応）
- * - 分野切替タブ（全8分野まとめ／各分野個別表示）
+ * 再現性ステップ解法まとめ（A4印刷対応）
+ * - 分野切替タブ（全分野まとめ／各分野個別表示）
  * - A4印刷 / PDF保存（印刷対象切替・分野ごと改ページデフォルトON・iOS PWA Safariガイド対応）
  */
 const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
@@ -81,7 +81,7 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
   const copiedTimerRef = useRef<number | null>(null);
   const beforePrintCleanupRef = useRef<(() => void) | null>(null);
 
-  // 「全8分野まとめ表示」タブ選択時は自動的に全8分野印刷とする
+  // 「全分野まとめ表示」タブ選択時は自動的に全分野印刷とする
   const effectivePrintScope: StepGuidePrintScope =
     selectedFieldId === 'all' ? 'all' : printScope;
 
@@ -332,7 +332,7 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
           </button>
         ) : (
           <span className="text-xs font-semibold text-slate-500">
-            全8分野 ／ 教授ルール完全準拠・A4印刷対応
+            全{STEP_GUIDE_FIELDS.length}分野 ／ 中間・期末試験対応・A4印刷対応
           </span>
         )}
       </div>
@@ -354,7 +354,7 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
               再現性ステップ解法まとめ
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              到達度評価試験の全計算・設計分野について「使う値・参照表 → 計算式 → 出力値 → ミス防止・検算」の再現手順を1ページに集約しました。そのままA4で印刷／PDF保存して持ち込み・直前確認に活用できます。
+              2026年度 機械力学および演習の中間・期末試験の計算分野について「使う値・参照表 → 計算式 → 出力値 → ミス防止・検算」の再現手順を1ページに集約しました。そのままA4で印刷／PDF保存して直前確認に活用できます。
             </p>
           </div>
 

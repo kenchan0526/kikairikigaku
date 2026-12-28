@@ -34,7 +34,7 @@ export interface ReferenceTablesPageProps {
   onBackToStudy: () => void;
 }
 
-const QUICK_SEARCH_CHIPS = ['条件A', '条件B', 'MPa', 'S45C', 'SUS304'];
+const QUICK_SEARCH_CHIPS = ['円柱', '棒', '不足減衰', '臨界減衰', '過減衰'];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -61,7 +61,7 @@ function renderHighlightedText(text: string, query: string): React.ReactNode {
 }
 
 /**
- * 頻出表タブ（教科書第2版 第5・6章 ＆ 講義資料 全主要数表・検索・A4印刷対応）
+ * 頻出表タブ（講義資料・問題集 主要特性表・検索・A4印刷対応）
  */
 const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
   onBackToStudy,
@@ -343,7 +343,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
           <span>問題集に戻る</span>
         </button>
         <span className="text-xs font-semibold text-slate-500">
-          教科書・講義資料 主要数表テンプレート
+          講義資料・問題集 主要数表／特性一覧
         </span>
       </div>
 
@@ -364,7 +364,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
               頻出表（主要数表・検索・A4印刷）
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              教科書・講義資料の主要数表をここに収録します。キーワードや条件でのリアルタイム絞り込み・ハイライト・スマホ先頭列固定・A4印刷（複数ページ見出し繰り返し）に対応しています。
+              機械力学の講義資料・問題集に登場する慣性モーメントや振動分類などの主要一覧を収録します。キーワード絞り込み・ハイライト・スマホ先頭列固定・A4印刷（複数ページ見出し繰り返し）に対応しています。
             </p>
           </div>
 
@@ -537,7 +537,7 @@ const ReferenceTablesPageInner: React.FC<ReferenceTablesPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="キーワード・条件・型番を検索（例：条件A, MPa, S45C）"
+              placeholder="キーワード・条件を検索（例：円柱, 棒, 不足減衰, 臨界減衰）"
               aria-label="頻出表クイック検索"
               className="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-xs sm:text-sm text-slate-800 transition-all"
             />

@@ -34,66 +34,76 @@ export interface StepGuideField {
 }
 
 /**
- * 再現性ステップ解法まとめ（サンプル2分野）
- * 実際の科目では PROMPTS.md を使って全分野のデータをここへ差し込んでください。
+ * 機械力学 再現性ステップ解法まとめ（土台2分野）
  * すべての数式は <MathTex /> で描画（生テキスト数式不使用）。
  */
 export const STEP_GUIDE_FIELDS: StepGuideField[] = [
   {
     id: 'sg-1',
     circleNumber: '①',
-    shortLabel: '基礎計算（例）',
-    title: '【サンプル】基本計算の再現手順',
+    shortLabel: 'モデル化・立式',
+    title: '力学モデル化・ラグランジュ方程式による立式',
     badgeBgClass: 'bg-navy-800',
     borderClass: 'border-navy-800',
     softBgClass: 'bg-slate-50',
     accentTextClass: 'text-navy-900',
-    applicableScenes: '既知の荷重・寸法から応力・係数・安全率を求める基本問題。',
-    references: ['教科書 第1章', '講義スライド 第1回'],
+    applicableScenes:
+      'ばね・ダンパ・剛体（円板・円柱・棒など）が組み合わさった系の等価質量・等価剛性・運動方程式を求める問題。',
+    references: ['26中間試験参考資料（事前版）', '中間問題集 第1章'],
     symbolNote: (
       <>
-        記号整理：荷重は <MathTex tex="F\,\text{[N]}" />、応力は{' '}
-        <MathTex tex="\sigma\,\text{[MPa]}" />。同じ文字が複数用途に出る場合は必ず添字を付けて区別する。
+        記号整理：一般化座標を <MathTex tex="q" />、運動エネルギを{' '}
+        <MathTex tex="T" />、ポテンシャルエネルギを <MathTex tex="U" />、散逸エネルギを{' '}
+        <MathTex tex="D" />、非保存一般化力を <MathTex tex="Q_{\mathrm{nc}}" /> とする。
       </>
     ),
     steps: [
       {
         stepLabel: 'STEP 1',
-        title: '既知値の抽出と SI 単位への統一',
+        title: '一般化座標の設定と拘束条件の整理',
         inputsAndRefs: (
           <>
-            問題文の荷重・寸法・係数をすべて書き出し、単位を{' '}
-            <code>N / mm / MPa</code>（または <code>N / m / Pa</code>）へ統一する。
+            問題図の変位・回転角の正の向きを決め、転がり条件（
+            <MathTex tex="x = r\theta" />
+            ）やてこ比を使って各部品の変位・速度を <MathTex tex="q, \dot{q}" /> で表す。
           </>
         ),
-        output: (
-          <>
-            SI 統一済みの既知値リスト（例：<MathTex tex="F = 10{,}000\,\text{N}" />）。
-          </>
-        ),
+        output: 'すべての質点・剛体・ばね・ダンパの変位/速度表現。',
+        caution:
+          '微小回転の仮定がある場合のみ sinθ ≈ θ を適用し、ポテンシャルエネルギでは2次項まで残す。',
       },
       {
         stepLabel: 'STEP 2',
-        title: '公式代入と検算',
-        inputsAndRefs: 'STEP 1 の数値および講義で指定された係数を代入する。',
-        formulas: <MathTex tex="\sigma = \frac{F}{A}\,\text{[MPa]}" display />,
-        output: (
+        title: 'L・D を構成してラグランジュ方程式へ代入',
+        inputsAndRefs: (
           <>
-            算出値と単位（<MathTex tex="\sigma\,\text{[MPa]}" />）。
+            STEP 1 の関係式を <MathTex tex="T, U, D" /> へ代入し、
+            <MathTex tex="L = T - U" /> を作成する。
           </>
         ),
-        caution: '直径と半径の取り違え、単位接頭辞（k, M, m, μ）の桁ズレを最後に必ず検算する。',
+        formulas: (
+          <MathTex
+            tex="\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}}\right) + \frac{\partial D}{\partial \dot{q}} - \frac{\partial L}{\partial q} = Q_{\mathrm{nc}}"
+            display
+          />
+        ),
+        output: (
+          <>
+            整理済みの運動方程式（または等価質量・等価剛性・等価減衰係数）。
+          </>
+        ),
+        caution:
+          '円板・円柱の並進エネルギと回転エネルギの足し忘れ、および各項の符号ミスを必ず確認する。',
       },
     ],
     miniTables: [
       {
-        title: '早見ミニ表①｜よく使う SI 接頭辞',
-        headers: ['接頭辞', '記号', '倍率'],
+        title: '早見ミニ表①｜問題集記載の代表的な慣性モーメント',
+        headers: ['対象', '回転軸の位置', '慣性モーメント'],
         rows: [
-          ['メガ', 'M', <MathTex tex="10^6" />],
-          ['キロ', 'k', <MathTex tex="10^3" />],
-          ['ミリ', 'm', <MathTex tex="10^{-3}" />],
-          ['マイクロ', 'μ', <MathTex tex="10^{-6}" />],
+          ['円板・円柱（質量 M, 半径 R）', '重心周り', <MathTex tex="\frac{1}{2}MR^2" />],
+          ['棒（質量 m, 長さ L）', '端点周り', <MathTex tex="\frac{1}{3}mL^2" />],
+          ['質点（質量 m, 距離 l）', '支点周り', <MathTex tex="ml^2" />],
         ],
       },
     ],
@@ -101,27 +111,58 @@ export const STEP_GUIDE_FIELDS: StepGuideField[] = [
   {
     id: 'sg-2',
     circleNumber: '②',
-    shortLabel: '条件分岐（例）',
-    title: '【サンプル】条件分岐・表引き手順',
-    badgeBgClass: 'bg-indigo-700',
-    borderClass: 'border-indigo-700',
-    softBgClass: 'bg-indigo-50/40',
-    accentTextClass: 'text-indigo-950',
-    applicableScenes: '数表の読み取り・線形内挿・閾値による分岐を伴う問題。',
-    references: ['頻出表サンプル ①', '講義配布資料'],
+    shortLabel: '1自由度自由振動',
+    title: '1自由度系の自由振動・減衰比の解法',
+    badgeBgClass: 'bg-blue-700',
+    borderClass: 'border-blue-700',
+    softBgClass: 'bg-blue-50/40',
+    accentTextClass: 'text-blue-950',
+    applicableScenes:
+      '不減衰・減衰1自由度系の固有角振動数、減衰比、対数減衰率、初期値応答を求める問題。',
+    references: ['26中間試験参考資料（事前版）', '中間問題集 第2章'],
     steps: [
       {
         stepLabel: 'STEP 1',
-        title: 'パラメータ算出と数表検索',
-        inputsAndRefs: '「頻出表」タブの検索バーで該当条件を引く。',
+        title: '微分方程式の形と減衰比の判定',
+        inputsAndRefs: (
+          <>
+            運動方程式 <MathTex tex="m\ddot{x} + c\dot{x} + kx = 0" /> の係数から{' '}
+            <MathTex tex="\omega_n, \zeta" /> を求め、減衰の区分を確認する。
+          </>
+        ),
         formulas: (
           <MathTex
-            tex="y = y_1 + \frac{x - x_1}{x_2 - x_1}(y_2 - y_1)\;\text{（線形内挿）}"
+            tex="\omega_n = \sqrt{\frac{k}{m}},\qquad \zeta = \frac{c}{2\sqrt{mk}},\qquad \omega_d = \omega_n\sqrt{1-\zeta^2}\;\;(\zeta < 1)"
             display
           />
         ),
-        output: '補間済みの係数・判定結果。',
-        caution: '境界値（< と ≦ の違い）を問題文で必ず確認する。',
+        output: (
+          <>
+            不減衰固有角振動数 <MathTex tex="\omega_n" />、減衰比 <MathTex tex="\zeta" />、減衰区分。
+          </>
+        ),
+      },
+      {
+        stepLabel: 'STEP 2',
+        title: '区分に応じた一般解と初期条件の適用',
+        inputsAndRefs: (
+          <>
+            事前配布資料の一般解へ <MathTex tex="x(0)" />・<MathTex tex="\dot{x}(0)" /> を代入して積分定数を決定する。
+          </>
+        ),
+        formulas: (
+          <MathTex
+            tex="x = e^{-\zeta\omega_n t}\left(a\cos\omega_d t + b\sin\omega_d t\right)\;\;(0 < \zeta < 1)"
+            display
+          />
+        ),
+        output: (
+          <>
+            時刻 <MathTex tex="t" /> に対する変位応答 <MathTex tex="x(t)" />。
+          </>
+        ),
+        caution:
+          '臨界減衰（ζ = 1）は (A + Bt)e^{-ω_n t}、過減衰（ζ > 1）は Ae^{λ₁t} + Be^{λ₂t} を用いる。',
       },
     ],
   },

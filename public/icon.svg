@@ -4,11 +4,25 @@
       <stop offset="0%" stop-color="#243b53" />
       <stop offset="100%" stop-color="#102a43" />
     </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.45" />
+    </linearGradient>
   </defs>
   <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
   <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#bcccdc" stroke-width="6" stroke-opacity="0.35" />
-  <circle cx="256" cy="200" r="80" fill="none" stroke="#60a5fa" stroke-width="14" stroke-opacity="0.28" />
-  <circle cx="256" cy="200" r="44" fill="none" stroke="#93c5fd" stroke-width="8" stroke-opacity="0.28" />
-  <text x="256" y="305" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="132" fill="#ffffff" letter-spacing="-3">STUDY</text>
-  <text x="256" y="395" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="44" fill="#93c5fd" letter-spacing="4">試験対策</text>
+  <!-- 減衰自由振動の波形モチーフ -->
+  <line x1="72" y1="158" x2="440" y2="158" stroke="#93c5fd" stroke-width="3" stroke-dasharray="10 8" stroke-opacity="0.4" />
+  <path
+    d="M 76 158 C 96 68, 128 68, 148 158 C 166 232, 198 232, 216 158 C 232 98, 260 98, 276 158 C 292 204, 316 204, 332 158 C 346 124, 368 124, 382 158 C 394 180, 412 180, 424 158 L 440 158"
+    fill="none"
+    stroke="url(#waveGrad)"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="76" cy="158" r="8" fill="#38bdf8" />
+  <text x="256" y="330" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-weight="800" font-size="146" fill="#ffffff" letter-spacing="8">機力</text>
+  <text x="256" y="408" text-anchor="middle" font-family="'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif" font-weight="700" font-size="44" fill="#93c5fd" letter-spacing="10">機械力学</text>
 </svg>

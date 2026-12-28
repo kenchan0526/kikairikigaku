@@ -55,10 +55,10 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       manifest: {
-        name: '【科目名】 ステップ解法',
-        short_name: '試験対策',
+        name: '機械力学 ステップ解法＆試験対策',
+        short_name: '機械力学',
         description:
-          '再現性のあるステップ解法マニュアル ／ 試験対策問題集（オフライン対応PWA）',
+          '2026年度 機械力学および演習 ステップ解法マニュアル ／ 試験対策問題集（オフライン対応PWA）',
         theme_color: '#102a43',
         background_color: '#f8fafc',
         display: 'standalone',

@@ -255,7 +255,7 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
               全章横断 主要公式・基準値シート
             </h2>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-              そのままA4で印刷／PDF保存すると、章ごとにページが分かれて見やすく出力できます。実科目の公式カードをここに差し込んでください。
+              2026年度 機械力学および演習の中間・期末試験参考資料（事前配布版）に基づく主要公式を章別に集約しています。そのままA4で印刷／PDF保存すると、章ごとにページが分かれて出力できます。
             </p>
           </div>
 
@@ -371,7 +371,7 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
         )}
       </section>
 
-      {/* 第1章サンプル公式 */}
+      {/* 第1章：力学モデル化・運動方程式 */}
       <section
         id="formulas-ch1"
         className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
@@ -382,7 +382,7 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
               第1章
             </span>
             <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
-              計算・設計問題（サンプル公式）
+              機械の力学モデル化・運動方程式
             </h3>
           </div>
           <button
@@ -397,48 +397,215 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
 
         <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-            <div className="font-bold text-navy-900 text-sm">1. 垂直応力</div>
-            <MathTex tex="\sigma = \frac{F}{A}\,\text{[MPa]}" display />
+            <div className="font-bold text-navy-900 text-sm">1. ラグランジュ方程式</div>
+            <MathTex
+              tex="\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}}\right) + \frac{\partial D}{\partial \dot{q}} - \frac{\partial L}{\partial q} = Q_{\mathrm{nc}}"
+              display
+            />
             <p className="text-xs text-slate-600">
-              単位例：<MathTex tex="F\,\text{[N]},\; A\,\text{[mm}^2\text{]}" />
+              <MathTex tex="L = T - U" />（運動エネルギとポテンシャルエネルギの差）、<MathTex tex="D" />：散逸エネルギ。
             </p>
           </div>
           <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-            <div className="font-bold text-navy-900 text-sm">2. 安全率を掛けた設計応力</div>
-            <MathTex tex="\sigma_d = S \times \sigma" display />
+            <div className="font-bold text-navy-900 text-sm">2. 問題集記載の慣性モーメント</div>
+            <MathTex
+              tex="I_{\text{円板}} = \frac{1}{2}MR^2,\quad I_{\text{棒端点}} = \frac{1}{3}mL^2,\quad I_{\text{質点}} = ml^2"
+              display
+            />
             <p className="text-xs text-slate-600">
-              講義指定の安全率 <MathTex tex="S" /> を優先して代入。
+              円板・円柱は重心周り、棒は端点周りの値（問題集より）。
             </p>
           </div>
         </div>
       </section>
 
-      {/* 第2章サンプル公式 */}
+      {/* 第2章：1自由度系の自由振動 */}
       <section
         id="formulas-ch2"
         className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
       >
-        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-purple-700 pb-2">
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-blue-700 pb-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-purple-700 text-white text-xs font-bold">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-blue-700 text-white text-xs font-bold">
               第2章
             </span>
             <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
-              単位換算・基準値（サンプル）
+              1自由度系の自由振動
             </h3>
           </div>
           <button
             type="button"
             onClick={() => onSelectChapter('ch2')}
-            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:underline cursor-pointer"
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline cursor-pointer"
           >
             第2章を開く
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700">
-          <MathTex tex="1\,\text{MPa} = 10^6\,\text{Pa} = 1\,\text{N/mm}^2,\qquad 1\,\text{kN} = 10^3\,\text{N}" display />
+        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">1. 仮定解（事前配布資料）</div>
+            <MathTex tex="A\ddot{x} + Bx = 0 \Rightarrow x = a\cos\lambda t \;\text{または}\; b\sin\lambda t" display />
+            <MathTex tex="A\ddot{x} + B\dot{x} + Cx = 0 \Rightarrow x = ae^{\lambda t}" display />
+          </div>
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">2. 減衰自由振動の変位応答</div>
+            <MathTex tex="x = e^{-\zeta\omega_n t}\left(a\cos\omega_d t + b\sin\omega_d t\right)" display />
+            <MathTex tex="x = (A + Bt)e^{-\omega_n t}\;\;(\zeta = 1),\qquad x = Ae^{\lambda_1 t} + Be^{\lambda_2 t}\;\;(\zeta > 1)" display />
+          </div>
+        </div>
+      </section>
+
+      {/* 第3章：1自由度系の強制振動・任意外力・振動伝達 */}
+      <section
+        id="formulas-ch3"
+        className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
+      >
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-teal-700 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-teal-700 text-white text-xs font-bold">
+              第3章
+            </span>
+            <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
+              1自由度系の強制振動・任意外力・振動伝達
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectChapter('ch3')}
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:underline cursor-pointer"
+          >
+            第3章を開く
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">1. 調和外力応答・振動伝達率</div>
+            <MathTex tex="x = \frac{x_{\mathrm{st}}}{\sqrt{(1-\eta^2)^2 + (2\zeta\eta)^2}}\cos(\omega t - \phi),\quad \tan\phi = \frac{2\zeta\eta}{1-\eta^2}" display />
+            <MathTex tex="T_f = \sqrt{\frac{1 + (2\zeta\eta)^2}{(1-\eta^2)^2 + (2\zeta\eta)^2}}" display />
+          </div>
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">2. ステップ・インパルス・任意外力応答</div>
+            <MathTex tex="x = \frac{D}{m\omega_d}e^{-\zeta\omega_n t}\sin\omega_d t" display />
+            <MathTex tex="x = \frac{1}{m\omega_d}\int_0^t R(\tau)e^{-\zeta\omega_n(t-\tau)}\sin\omega_d(t-\tau)\,d\tau" display />
+          </div>
+        </div>
+      </section>
+
+      {/* 第4章：回転軸のふれまわり振動・動つり合わせ */}
+      <section
+        id="formulas-ch4"
+        className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
+      >
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-700 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-amber-700 text-white text-xs font-bold">
+              第4章
+            </span>
+            <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
+              回転軸のふれまわり振動・動つり合わせ
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectChapter('ch4')}
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:underline cursor-pointer"
+          >
+            第4章を開く
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">1. 軸中心 S・重心 G の応答（事前配布資料）</div>
+            <MathTex tex="x_S = \frac{\eta^2}{1-\eta^2}r\cos\omega t,\quad y_S = \frac{\eta^2}{1-\eta^2}r\sin\omega t" display />
+            <MathTex tex="x_G = \frac{1}{1-\eta^2}r\cos\omega t,\quad y_G = \frac{1}{1-\eta^2}r\sin\omega t" display />
+          </div>
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">2. 2面修正・危険速度の近似式</div>
+            <MathTex tex="\frac{b\mathbf{M}_1 + d\mathbf{M}_2}{l} = -\mathbf{U}_{R_1},\qquad \frac{a\mathbf{M}_1 + c\mathbf{M}_2}{l} = -\mathbf{U}_{R_2}" display />
+            <MathTex tex="\frac{1}{\omega^2} = \frac{1}{\Omega^2} + \frac{1}{\omega_0^2} + \frac{1}{\omega_1^2} + \cdots + \frac{1}{\Lambda_N^2}" display />
+          </div>
+        </div>
+      </section>
+
+      {/* 第5章：2自由度系の運動方程式・自由振動 */}
+      <section
+        id="formulas-ch5"
+        className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
+      >
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-indigo-700 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold">
+              第5章
+            </span>
+            <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
+              2自由度系の運動方程式・自由振動
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectChapter('ch5')}
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-indigo-700 hover:underline cursor-pointer"
+          >
+            第5章を開く
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">1. 行列形式と仮定解（事前配布資料）</div>
+            <MathTex tex="\mathbf{A}\begin{bmatrix}\ddot{x}_1\\\ddot{x}_2\end{bmatrix} + \mathbf{B}\begin{bmatrix}x_1\\x_2\end{bmatrix} = \begin{bmatrix}0\\0\end{bmatrix}" display />
+            <MathTex tex="x_1(t) = X_1\sin(\lambda t + \phi),\quad x_2(t) = X_2\sin(\lambda t + \phi)" display />
+          </div>
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">2. 自由振動の一般解（事前配布資料）</div>
+            <MathTex tex="\begin{bmatrix}x_1\\x_2\end{bmatrix} = \alpha\begin{bmatrix}1\\r_1\end{bmatrix}\sin(\omega_1 t + \phi_1) + \beta\begin{bmatrix}1\\r_2\end{bmatrix}\sin(\omega_2 t + \phi_2)" display />
+          </div>
+        </div>
+      </section>
+
+      {/* 第6章：2自由度系の強制振動・動吸振器 */}
+      <section
+        id="formulas-ch6"
+        className="formula-chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print:p-3 print:rounded-lg space-y-3"
+      >
+        <div className="formula-section-heading flex flex-wrap items-center justify-between gap-2 border-b-2 border-emerald-700 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold">
+              第6章
+            </span>
+            <h3 className="font-extrabold text-navy-900 text-base sm:text-lg print:text-sm">
+              2自由度系の強制振動・動吸振器
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectChapter('ch6')}
+            className="print:hidden inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline cursor-pointer"
+          >
+            第6章を開く
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="formula-print-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">1. 2自由度調和外力応答（事前配布資料）</div>
+            <MathTex tex="\begin{bmatrix}x_1\\x_2\end{bmatrix} = \frac{P_0}{k_1}\frac{\begin{bmatrix}1 - (\omega/\nu_2)^2\\1\end{bmatrix}}{\left(1 - \omega^2/\omega_1^2\right)\left(1 - \omega^2/\omega_2^2\right)}\cos\omega t" display />
+          </div>
+          <div className="formula-card rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+            <div className="font-bold text-navy-900 text-sm">2. 動吸振器の最適同調・最適減衰</div>
+            <MathTex tex="\frac{\nu_2}{\nu_1} = \frac{1}{1+\mu},\qquad \zeta_{\mathrm{opt}} = \frac{c_{\mathrm{opt}}}{2m\nu_1} = \sqrt{\frac{3\mu}{8(1+\mu)^3}}" display />
+            <p className="text-xs text-slate-600">
+              定点理論による最適設計式（期末試験事前公開版参考資料より）。
+            </p>
+          </div>
         </div>
       </section>
     </div>

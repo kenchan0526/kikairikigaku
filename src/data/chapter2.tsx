@@ -1,51 +1,67 @@
-import type { GlossaryItem } from '../types/content';
+import type { FlowchartStep, ProblemItem } from '../types/content';
 import { MathTex } from '../components/common/MathTex';
 
-export const CH2_GLOSSARY_ITEMS: GlossaryItem[] = [
+/**
+ * 第2章 解法フロー（1自由度系の自由振動）
+ * ※参考資料：2026年度 機械力学および演習 中間・期末試験参考資料（事前版）
+ */
+export const CH2_FLOWCHART_STEPS: FlowchartStep[] = [
   {
-    id: 'g2-1',
-    code: '[2-1]',
-    unitTag: '基礎用語',
-    itemKind: 'glossary',
-    question: 'SI単位系で応力・圧力を表す単位とその定義を答えよ。',
-    answer: (
+    stepNumber: 1,
+    title: '運動方程式の形から解を仮定する',
+    description: (
       <>
-        <strong>Pa（パスカル）</strong>：<MathTex tex="1\,\text{Pa} = 1\,\text{N/m}^2" />
+        不減衰系 <MathTex tex="A\ddot{x} + Bx = 0" /> か減衰系{' '}
+        <MathTex tex="A\ddot{x} + B\dot{x} + Cx = 0" /> かを見極め、事前配布資料の仮定解を代入して特性方程式を立てる。
       </>
     ),
-    keywords: ['Pa', 'N/m²', 'MPa'],
-    explanation: (
-      <>
-        機械工学では <MathTex tex="1\,\text{MPa} = 10^6\,\text{Pa} = 1\,\text{N/mm}^2" />{' '}
-        を頻用します。
-      </>
-    ),
-    sourceRef: 'テンプレートサンプル（第1回講義）',
+    formulas: [
+      { label: '不減衰系の仮定解', tex: 'x = a\\cos\\lambda t \\;\\text{または}\\; b\\sin\\lambda t' },
+      { label: '減衰系の仮定解', tex: 'x = ae^{\\lambda t}' },
+    ],
+    accentColor: 'navy',
   },
   {
-    id: 'g2-2',
-    code: '[2-2]',
-    unitTag: '単位換算',
-    itemKind: 'calculation',
-    question: (
+    stepNumber: 2,
+    title: '固有角振動数・減衰比・減衰固有角振動数を求める',
+    description: (
       <>
-        <MathTex tex="3.5\,\text{kN}" /> を N、<MathTex tex="25\,\text{mm}" /> を m に換算せよ。
+        運動方程式の係数から <MathTex tex="\omega_n" />・<MathTex tex="\zeta" />・
+        <MathTex tex="\omega_d" /> を算出し、減衰比の大きさ（不足減衰・臨界減衰・過減衰）で一般解の形を選ぶ。
       </>
     ),
-    answer: (
-      <MathTex tex="3500\,\text{N},\qquad 0.025\,\text{m}" />
-    ),
-    explanation: '代入前に SI 単位へ統一する習慣を付けましょう。',
-    sourceRef: 'テンプレートサンプル',
+    formulas: [
+      {
+        label: '不足減衰の一般解（事前配布資料）',
+        tex: 'x = e^{-\\zeta\\omega_n t}\\left(a\\cos\\omega_d t + b\\sin\\omega_d t\\right)',
+      },
+      {
+        label: '臨界減衰の一般解（事前配布資料）',
+        tex: 'x = (A + Bt)e^{-\\omega_n t}',
+      },
+    ],
+    checkPoints: [
+      '過減衰では実数指数解 x = A e^{λ₁t} + B e^{λ₂t} を用いる。',
+    ],
+    accentColor: 'blue',
   },
   {
-    id: 'g2-3',
-    code: '[2-3]',
-    unitTag: '数表参照',
-    itemKind: 'table',
-    question: '右上の「頻出表」タブから条件 A の係数を読み取れ（サンプル）。',
-    answer: '係数 = 1.25（サンプル値）',
-    explanation: '表引き問題は頻出表タブのクイック検索を使うと素早く確認できます。',
-    sourceRef: '頻出表サンプル ①',
+    stepNumber: 3,
+    title: '初期条件を代入して積分定数を決定する',
+    description: (
+      <>
+        <MathTex tex="x(0)" /> および <MathTex tex="\dot{x}(0)" /> を一般解と時間微分へ代入し、未定定数を求めて応答式を完成させる。
+      </>
+    ),
+    checkPoints: [
+      '微分時の積の微分（指数関数と三角関数の両方）に注意する。',
+      '1周期ごとの振幅比が与えられた場合は対数減衰率から減衰比を求める。',
+    ],
+    accentColor: 'emerald',
   },
 ];
+
+/**
+ * 第2章 演習問題一覧（今後、中間問題集 第2章・期末問題集 第1章を順次収録予定）
+ */
+export const CH2_PROBLEMS: ProblemItem[] = [];

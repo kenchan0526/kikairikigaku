@@ -18,9 +18,19 @@ describe('頻出表データ整合性・検索検証', () => {
   });
 
   it('filterReferenceTable がキーワードに一致する行を絞り込む', () => {
-    const t1 = REFERENCE_TABLES.find((t) => t.id === 'ref-sample-1')!;
-    expect(filterReferenceTable(t1, '条件A').matchedRowIndices).toEqual([0]);
-    expect(filterReferenceTable(t1, '条件B').matchedRowIndices).toEqual([1]);
+    const tInertia = REFERENCE_TABLES.find((t) => t.id === 'ref-inertia')!;
+    expect(filterReferenceTable(tInertia, '円板').matchedRowIndices).toEqual([
+      0,
+    ]);
+    expect(filterReferenceTable(tInertia, '棒').matchedRowIndices).toEqual([1]);
+
+    const tDamping = REFERENCE_TABLES.find((t) => t.id === 'ref-damping')!;
+    expect(
+      filterReferenceTable(tDamping, '不足減衰').matchedRowIndices
+    ).toEqual([1]);
+    expect(
+      filterReferenceTable(tDamping, '臨界減衰').matchedRowIndices
+    ).toEqual([2]);
   });
 
   it('referenceTablesData.tsx に未変換の生テキスト数式（ドル記法）が残っていない', () => {

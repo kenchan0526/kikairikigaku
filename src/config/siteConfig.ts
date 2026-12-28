@@ -1,20 +1,21 @@
 /**
  * 科目・サイト固有の設定（単一ソース）
- * 新しい科目で使うときは、まずこのファイルを書き換えてください。
  */
 export const SITE_CONFIG = {
-  appName: '【科目名】 ステップ解法＆試験対策問題集',
-  shortName: '試験対策',
-  badgeCode: 'EX',
-  academicYearLabel: '2026年度 到達度評価試験 対応',
-  headerSubtitle: '2026年度 到達度評価試験 対応 ／ オフラインPWA',
-  footerTitle: '【科目名】 ステップ解法＆試験対策問題集（2026年度 到達度評価試験対応）',
+  appName: '機械力学 ステップ解法＆試験対策問題集',
+  shortName: '機械力学',
+  badgeCode: '機力',
+  academicYearLabel: '2026年度 中間・期末試験 対応',
+  headerSubtitle:
+    '2026年度 機械力学および演習（中間・期末対応） ／ オフラインPWA',
+  footerTitle:
+    '機械力学 ステップ解法＆試験対策問題集（2026年度 中間・期末試験対応）',
   /** 科目ごとに一意な英数字プレフィックス（localStorage・PWAイベント衝突防止） */
-  storagePrefix: 'study_app_template',
+  storagePrefix: 'kikairikigaku_2026',
   printTitles: {
-    formulaSheet: '【科目名】 全章横断 主要公式・基準値シート',
-    stepGuide: '【科目名】 再現性ステップ解法まとめ',
-    referenceTables: '【科目名】 頻出数表集（教科書・講義資料準拠）',
+    formulaSheet: '機械力学 全章横断 主要公式・試験参考資料シート',
+    stepGuide: '機械力学 再現性ステップ解法まとめ',
+    referenceTables: '機械力学 頻出数表・特性一覧（講義資料・教科書準拠）',
   },
 } as const;
 
