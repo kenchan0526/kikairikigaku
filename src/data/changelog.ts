@@ -19,6 +19,21 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '2.0.1',
+    date: '2026-12-29',
+    title: 'PNG版PWAアイコン・Apple Touchアイコンを機械力学デザインへ刷新',
+    changes: [
+      {
+        category: 'improve',
+        text: 'public/pwa-192x192.png・pwa-512x512.png・apple-touch-icon.png を減衰自由振動波形＋「機力 / 機械力学」デザインへ刷新し、iOS / Android ホーム画面でも白縁が出ないフルブリード仕様に調整',
+      },
+      {
+        category: 'improve',
+        text: 'public/icon.svg の日本語フォントフォールバックを補強し、波形と文字の余白バランスを改善',
+      },
+    ],
+  },
+  {
     version: '2.0.0',
     date: '2026-12-29',
     title: '全7章（演習82問＋一問一答21問）および横断ビュー完全版を収録',
