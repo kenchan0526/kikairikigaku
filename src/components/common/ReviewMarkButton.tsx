@@ -33,10 +33,10 @@ export const ReviewMarkButton: React.FC<ReviewMarkButtonProps> = ({
       aria-pressed={marked}
       aria-label={marked ? 'あとで復習のマークを解除' : 'あとで復習にマーク'}
       title={marked ? 'クリックで復習マークを解除' : '苦手マークを付ける'}
-      className={`print:hidden inline-flex items-center gap-1 rounded-full border font-semibold transition-all cursor-pointer select-none shrink-0 whitespace-nowrap ${
+      className={`print:hidden inline-flex items-center gap-1.5 leading-none rounded-full border font-semibold transition-all cursor-pointer select-none shrink-0 whitespace-nowrap min-w-max ${
         compact
-          ? 'px-2 py-0.5 text-[11px]'
-          : 'px-2.5 py-1 text-xs'
+          ? 'px-2.5 py-1 text-[11px]'
+          : 'px-3 py-1.5 text-xs'
       } ${
         marked
           ? 'bg-amber-100 border-amber-300 text-amber-900 shadow-sm hover:bg-amber-200/80'
@@ -52,7 +52,7 @@ export const ReviewMarkButton: React.FC<ReviewMarkButtonProps> = ({
           className={`${compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} shrink-0`}
         />
       )}
-      <span>{marked ? '復習マーク済' : 'あとで復習'}</span>
+      <span className="shrink-0">{marked ? '復習マーク済' : 'あとで復習'}</span>
     </button>
   );
 };

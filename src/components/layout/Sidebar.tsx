@@ -2,6 +2,12 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { BookmarkCheck, ChevronDown } from 'lucide-react';
 import type { ChapterMeta } from '../../types/content';
 import { useReviewMark } from '../../context/ReviewMarkContext';
+import { useExamFilter } from '../../context/ExamFilterContext';
+import {
+  getExamBadgeStyle,
+  getExamTypeFromLabel,
+  matchesExamFilter,
+} from '../../utils/examFilter';
 
 export interface SidebarProps {
   chapter: ChapterMeta;
@@ -20,8 +26,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onJumpToAnchor,
 }) => {
   const { isMarked } = useReviewMark();
+  const { examFilter } = useExamFilter();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [hasMoreBelow, setHasMoreBelow] = useState(false);
+  const visibleProblems = chapter.toc.problemItems.filter((prob) =>
+    matchesExamFilter(prob.numberLabel, examFilter)
+  );
 
   const checkScrollable = useCallback(() => {
     const el = scrollRef.current;
@@ -36,15 +46,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
     checkScrollable();
     window.addEventListener('resize', checkScrollable, { passive: true });
     return () => window.removeEventListener('resize', checkScrollable);
-  }, [chapter.id, checkScrollable]);
+  }, [chapter.id, examFilter, checkScrollable]);
 
   return (
     <aside className="hidden lg:block w-64 shrink-0 print:hidden">
-      <div className="sticky top-32 relative bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="sticky top-36 relative bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div
           ref={scrollRef}
           onScroll={checkScrollable}
-          className="p-4 max-h-[calc(100vh-9rem)] overflow-y-auto thin-scrollbar space-y-5"
+          className="p-4 max-h-[calc(100vh-10rem)] overflow-y-auto thin-scrollbar space-y-5"
         >
           {/* 章ヘッダー表示 */}
           <div className="border-b border-slate-100 pb-3">
@@ -89,14 +99,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Section 2：問題解説（問題データ登録時のみ表示） */}
-          {chapter.toc.problemItems.length > 0 && (
+          {visibleProblems.length > 0 && (
             <div>
               <div className="text-[11px] font-bold text-slate-500 tracking-normal px-2 mb-1.5 leading-snug">
                 {chapter.toc.problemSectionTitle ?? 'Section 2：問題解説'}
               </div>
               <ul className="space-y-1">
-                {chapter.toc.problemItems.map((prob) => {
+                {visibleProblems.map((prob) => {
                   const isActive = activeAnchorId === prob.id;
+                  const examType = getExamTypeFromLabel(prob.numberLabel);
+                  const style = getExamBadgeStyle(examType);
                   return (
                     <li key={prob.id}>
                       <button
@@ -110,7 +122,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       >
                         <span className="flex items-center justify-between gap-1.5">
                           <span className="flex items-center gap-1 min-w-0">
-                            <span className="font-bold truncate">
+                            <span
+                              className={`font-bold truncate ${
+                                !isActive && examType ? style.textClass : ''
+                              }`}
+                            >
                               {prob.numberLabel}
                             </span>
                             {isMarked(prob.id) && (

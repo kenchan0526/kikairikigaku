@@ -22,3 +22,4 @@ export const SITE_CONFIG = {
 export const PWA_OFFLINE_READY_EVENT = `${SITE_CONFIG.storagePrefix}-pwa-offline-ready`;
 export const REVIEW_MARKS_STORAGE_KEY = `${SITE_CONFIG.storagePrefix}_review_marks_v1`;
 export const PRACTICE_MODE_STORAGE_KEY = `${SITE_CONFIG.storagePrefix}_practice_mode_v1`;
+export const EXAM_FILTER_STORAGE_KEY = `${SITE_CONFIG.storagePrefix}_exam_filter_v1`;

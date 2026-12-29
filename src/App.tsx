@@ -6,11 +6,13 @@ import React, {
   useMemo,
   useCallback,
   useRef,
+  useTransition,
 } from 'react';
 import { History } from 'lucide-react';
 import type {
   ActiveView,
   ChapterId,
+  ExamFilterMode,
   SearchCatalogEntry,
 } from './types/content';
 import { SITE_CONFIG } from './config/siteConfig';
@@ -18,6 +20,11 @@ import { CHAPTERS_META, getChapterMeta } from './data/chaptersMeta';
 import { findCatalogEntryById } from './data/searchIndex';
 import { PracticeModeProvider } from './context/PracticeModeContext';
 import { ReviewMarkProvider } from './context/ReviewMarkContext';
+import { ExamFilterProvider, useExamFilter } from './context/ExamFilterContext';
+import {
+  chapterMatchesExamFilter,
+  matchesExamFilter,
+} from './utils/examFilter';
 import { SvgDefs } from './components/common/SvgDefs';
 import { PwaStatusToast } from './components/common/PwaStatusToast';
 import { ChangelogModal } from './components/common/ChangelogModal';
@@ -26,26 +33,57 @@ import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
 import { ChapterNavFooter } from './components/layout/ChapterNavFooter';
 
+// 各章・横断ビューの動的インポートローダー（遅延読み込み＋アイドル時プリフェッチで共有）
+const VIEW_LOADERS = {
+  ch1: () => import('./chapters/Chapter1'),
+  ch2: () => import('./chapters/Chapter2'),
+  ch3: () => import('./chapters/Chapter3'),
+  ch4: () => import('./chapters/Chapter4'),
+  ch5: () => import('./chapters/Chapter5'),
+  ch6: () => import('./chapters/Chapter6'),
+  ch7: () => import('./chapters/Chapter7'),
+  review: () => import('./components/views/ReviewListView'),
+  formulas: () => import('./components/views/FormulaSheetView'),
+  'step-guide': () => import('./components/common/StepGuidePage'),
+  tables: () => import('./components/common/ReferenceTablesPage'),
+} as const;
+
+const ALL_VIEW_IDS: ActiveView[] = [
+  'ch1',
+  'ch2',
+  'ch3',
+  'ch4',
+  'ch5',
+  'ch6',
+  'ch7',
+  'review',
+  'formulas',
+  'step-guide',
+  'tables',
+];
+
+const prefetchedViews = new Set<ActiveView>();
+
+function prefetchView(view: ActiveView): void {
+  if (prefetchedViews.has(view)) return;
+  prefetchedViews.add(view);
+  void VIEW_LOADERS[view]().catch(() => {
+    prefetchedViews.delete(view);
+  });
+}
+
 // 各章・横断ビューを遅延読み込み
-const Chapter1 = lazy(() => import('./chapters/Chapter1'));
-const Chapter2 = lazy(() => import('./chapters/Chapter2'));
-const Chapter3 = lazy(() => import('./chapters/Chapter3'));
-const Chapter4 = lazy(() => import('./chapters/Chapter4'));
-const Chapter5 = lazy(() => import('./chapters/Chapter5'));
-const Chapter6 = lazy(() => import('./chapters/Chapter6'));
-const Chapter7 = lazy(() => import('./chapters/Chapter7'));
-const ReviewListView = lazy(
-  () => import('./components/views/ReviewListView')
-);
-const FormulaSheetView = lazy(
-  () => import('./components/views/FormulaSheetView')
-);
-const StepGuidePage = lazy(
-  () => import('./components/common/StepGuidePage')
-);
-const ReferenceTablesPage = lazy(
-  () => import('./components/common/ReferenceTablesPage')
-);
+const Chapter1 = lazy(VIEW_LOADERS.ch1);
+const Chapter2 = lazy(VIEW_LOADERS.ch2);
+const Chapter3 = lazy(VIEW_LOADERS.ch3);
+const Chapter4 = lazy(VIEW_LOADERS.ch4);
+const Chapter5 = lazy(VIEW_LOADERS.ch5);
+const Chapter6 = lazy(VIEW_LOADERS.ch6);
+const Chapter7 = lazy(VIEW_LOADERS.ch7);
+const ReviewListView = lazy(VIEW_LOADERS.review);
+const FormulaSheetView = lazy(VIEW_LOADERS.formulas);
+const StepGuidePage = lazy(VIEW_LOADERS['step-guide']);
+const ReferenceTablesPage = lazy(VIEW_LOADERS.tables);
 
 function isChapterId(view: ActiveView): view is ChapterId {
   return (
@@ -92,14 +130,19 @@ function resolveRouteFromHash(rawHash: string): {
 
 const ViewLoadingFallback: React.FC = () => (
   <div
-    role="status"
-    aria-live="polite"
-    className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 space-y-4 animate-pulse"
+    aria-hidden="true"
+    className="space-y-6 animate-pulse"
   >
-    <div className="h-7 w-1/3 bg-slate-200 rounded-lg" />
-    <div className="h-4 w-2/3 bg-slate-100 rounded" />
-    <div className="h-28 w-full bg-slate-100 rounded-xl" />
-    <p className="text-xs text-slate-400 text-center pt-1">読み込み中...</p>
+    <div className="rounded-2xl bg-slate-200/80 h-36 sm:h-44 w-full" />
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+      <div className="h-6 w-1/3 bg-slate-200 rounded-lg" />
+      <div className="h-4 w-3/4 bg-slate-100 rounded" />
+      <div className="h-24 w-full bg-slate-100 rounded-xl" />
+    </div>
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+      <div className="h-6 w-1/2 bg-slate-200 rounded-lg" />
+      <div className="h-32 w-full bg-slate-100 rounded-xl" />
+    </div>
   </div>
 );
 
@@ -120,7 +163,55 @@ const AppContent: React.FC = () => {
   );
 
   const [activeView, setActiveView] = useState<ActiveView>(initialRoute.view);
+  const [isPending, startTransition] = useTransition();
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
+  const { examFilter, setExamFilter } = useExamFilter();
+
+  // 初回表示後のアイドル時に全章・横断ビューを順次プリフェッチし、切替時の待ちをなくす
+  useEffect(() => {
+    prefetchedViews.add(initialRoute.view);
+    const remaining = ALL_VIEW_IDS.filter((v) => v !== initialRoute.view);
+    let cancelled = false;
+
+    const prefetchNext = (idx: number) => {
+      if (cancelled || idx >= remaining.length) return;
+      prefetchView(remaining[idx]);
+      scheduleNext(idx + 1);
+    };
+
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+
+    const scheduleNext = (idx: number) => {
+      if (cancelled || idx >= remaining.length) return;
+      const ric = (
+        window as Window & {
+          requestIdleCallback?: (
+            cb: () => void,
+            opts?: { timeout: number }
+          ) => number;
+        }
+      ).requestIdleCallback;
+      if (typeof ric === 'function') {
+        idleId = ric(() => prefetchNext(idx), { timeout: 1500 });
+      } else {
+        timerId = window.setTimeout(() => prefetchNext(idx), 180);
+      }
+    };
+
+    timerId = window.setTimeout(() => scheduleNext(0), 250);
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+      const cic = (
+        window as Window & { cancelIdleCallback?: (id: number) => void }
+      ).cancelIdleCallback;
+      if (idleId !== null && typeof cic === 'function') {
+        cic(idleId);
+      }
+    };
+  }, [initialRoute.view]);
   const highlightTimerRef = useRef<number | null>(null);
   const highlightedElRef = useRef<HTMLElement | null>(null);
   const pendingJumpRef = useRef<PendingJump | null>(
@@ -155,9 +246,11 @@ const AppContent: React.FC = () => {
     if (!currentChapter) return [];
     return [
       ...currentChapter.toc.manualItems.map((m) => m.id),
-      ...currentChapter.toc.problemItems.map((p) => p.id),
+      ...currentChapter.toc.problemItems
+        .filter((p) => matchesExamFilter(p.numberLabel, examFilter))
+        .map((p) => p.id),
     ];
-  }, [currentChapter]);
+  }, [currentChapter, examFilter]);
 
   const [activeAnchorId, setActiveAnchorId] = useState<string>(
     initialRoute.anchorId ?? chapterAnchorIds[0] ?? ''
@@ -269,7 +362,9 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     const syncFromLocation = () => {
       const { view, anchorId } = resolveRouteFromHash(window.location.hash);
-      setActiveView(view);
+      startTransition(() => {
+        setActiveView(view);
+      });
 
       if (isChapterId(view)) {
         const nextMeta = getChapterMeta(view);
@@ -316,7 +411,9 @@ const AppContent: React.FC = () => {
 
       pendingJumpRef.current = null;
       pendingScrollYRef.current = null;
-      setActiveView(nextView);
+      startTransition(() => {
+        setActiveView(nextView);
+      });
       if (isChapterId(nextView)) {
         const nextMeta = getChapterMeta(nextView);
         const firstAnchor =
@@ -340,7 +437,9 @@ const AppContent: React.FC = () => {
     const prev = lastChapterStateRef.current;
     pendingJumpRef.current = null;
     pendingScrollYRef.current = prev.scrollY;
-    setActiveView(prev.chapterId);
+    startTransition(() => {
+      setActiveView(prev.chapterId);
+    });
     setActiveAnchorId(prev.anchorId);
     const nextHash = prev.anchorId ? `#${prev.anchorId}` : `#${prev.chapterId}`;
     if (window.location.hash !== nextHash) {
@@ -353,8 +452,55 @@ const AppContent: React.FC = () => {
     [handleSelectView]
   );
 
+  const handleChangeExamFilter = useCallback(
+    (nextFilter: ExamFilterMode) => {
+      setExamFilter(nextFilter);
+      if (isChapterId(activeView)) {
+        const meta = getChapterMeta(activeView);
+        if (!chapterMatchesExamFilter(meta, nextFilter)) {
+          const fallbackChapter =
+            CHAPTERS_META.find((c) => chapterMatchesExamFilter(c, nextFilter)) ??
+            CHAPTERS_META[0];
+          const firstAnchor =
+            fallbackChapter.toc.manualItems[0]?.id ??
+            fallbackChapter.toc.problemItems.find((p) =>
+              matchesExamFilter(p.numberLabel, nextFilter)
+            )?.id ??
+            '';
+          pendingJumpRef.current = null;
+          pendingScrollYRef.current = null;
+          setActiveAnchorId(firstAnchor);
+          startTransition(() => {
+            setActiveView(fallbackChapter.id);
+          });
+          if (window.location.hash !== `#${fallbackChapter.id}`) {
+            window.history.pushState(null, '', `#${fallbackChapter.id}`);
+          }
+        } else {
+          const firstAnchor =
+            meta.toc.manualItems[0]?.id ??
+            meta.toc.problemItems.find((p) =>
+              matchesExamFilter(p.numberLabel, nextFilter)
+            )?.id ??
+            '';
+          setActiveAnchorId(firstAnchor);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    },
+    [activeView, setExamFilter]
+  );
+
   const handleJumpToItem = useCallback(
     (chapterId: ChapterId, anchorId: string) => {
+      const targetEntry = findCatalogEntryById(anchorId);
+      if (
+        targetEntry &&
+        !matchesExamFilter(targetEntry.numberLabel, examFilter)
+      ) {
+        setExamFilter('all');
+      }
+
       const needsSwitch = activeView !== chapterId;
       setActiveAnchorId(anchorId);
 
@@ -369,12 +515,14 @@ const AppContent: React.FC = () => {
           highlight: true,
           behavior: 'smooth',
         };
-        setActiveView(chapterId);
+        startTransition(() => {
+          setActiveView(chapterId);
+        });
       } else {
         scrollAndHighlight(anchorId, true, 'smooth');
       }
     },
-    [activeView, scrollAndHighlight]
+    [activeView, examFilter, scrollAndHighlight, setExamFilter]
   );
 
   const handleSelectSearchResult = useCallback(
@@ -522,6 +670,7 @@ const AppContent: React.FC = () => {
         <ChapterNavFooter
           activeChapterId={activeView}
           onSelectChapter={handleSelectChapter}
+          onPrefetchChapter={prefetchView}
         />
       </>
     );
@@ -539,6 +688,9 @@ const AppContent: React.FC = () => {
         onJumpToAnchor={handleJumpToAnchor}
         onSelectSearchResult={handleSelectSearchResult}
         onOpenChangelog={() => setIsChangelogOpen(true)}
+        onChangeExamFilter={handleChangeExamFilter}
+        onPrefetchView={prefetchView}
+        isTransitionPending={isPending}
       />
 
       <div className="app-shell-container max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex gap-8 flex-1">
@@ -591,7 +743,9 @@ export const App: React.FC = () => {
   return (
     <PracticeModeProvider>
       <ReviewMarkProvider>
-        <AppContent />
+        <ExamFilterProvider>
+          <AppContent />
+        </ExamFilterProvider>
       </ReviewMarkProvider>
     </PracticeModeProvider>
   );

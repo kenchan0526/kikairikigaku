@@ -1,7 +1,15 @@
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { BookOpen, FileText, Search, Sigma, X } from 'lucide-react';
 import type { SearchCatalogEntry, SearchEntryKind } from '../../types/content';
-import { normalizeSearchText, searchCatalog } from '../../data/searchIndex';
+import {
+  normalizeSearchText,
+  SEARCH_QUICK_HINTS,
+  searchCatalog,
+} from '../../data/searchIndex';
+import {
+  getExamBadgeStyle,
+  getExamTypeFromLabel,
+} from '../../utils/examFilter';
 
 export interface SearchBoxProps {
   onSelectResult: (entry: SearchCatalogEntry) => void;
@@ -36,8 +44,6 @@ const KIND_META: Record<
     icon: <BookOpen className="w-3 h-3" />,
   },
 };
-
-const QUICK_HINTS = ['応力', 'SI単位', '問1-1', '偶奇', '安全率'];
 
 /**
  * テキスト内の検索語一致箇所を <mark> でハイライトする
@@ -92,9 +98,9 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => searchCatalog(query), [query]);
+  const results = useMemo(() => searchCatalog(query, 50), [query]);
   const hasQuery = query.trim().length > 0;
-  const showDropdown = isOpen && hasQuery;
+  const showDropdown = isOpen;
 
   // 結果が変わったときに範囲外の activeIndex を補正する派生値
   const safeActiveIndex =
@@ -217,25 +223,27 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
         >
           {/* 件数ヘッダー */}
           <div className="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-xs text-slate-600 shrink-0">
-            <span>
-              検索結果：
-              <strong className="text-navy-900">{results.length}件</strong>
-            </span>
+            {hasQuery ? (
+              <span>
+                検索結果：
+                <strong className="text-navy-900">{results.length}件</strong>
+              </span>
+            ) : (
+              <span className="font-semibold text-navy-800">
+                よく検索されるキーワード（機械力学）
+              </span>
+            )}
             <span className="hidden sm:inline text-[11px] text-slate-400">
-              ↑↓ 選択 ／ Enter ジャンプ ／ Esc 閉じる
+              {hasQuery
+                ? '↑↓ 選択 ／ Enter ジャンプ ／ Esc 閉じる'
+                : '候補タップで即検索 ／ Esc 閉じる'}
             </span>
           </div>
 
-          {results.length === 0 ? (
-            <div className="p-5 text-center space-y-3">
-              <div className="text-sm font-bold text-slate-700">
-                「{query.trim()}」に一致する結果が見つかりませんでした
-              </div>
-              <p className="text-xs text-slate-500">
-                問題番号（例：問1-6、4-2）や公式名・型番で検索してみてください。
-              </p>
-              <div className="flex flex-wrap justify-center gap-1.5">
-                {QUICK_HINTS.map((hint) => (
+          {!hasQuery ? (
+            <div className="p-4 space-y-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                {SEARCH_QUICK_HINTS.map((hint) => (
                   <button
                     key={hint}
                     type="button"
@@ -245,7 +253,36 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
                       setIsOpen(true);
                       inputRef.current?.focus();
                     }}
-                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {hint}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-slate-500">
+                「中間」「期末」「期末 問2-1」「期末2-1」でも絞り込み検索できます。
+              </p>
+            </div>
+          ) : results.length === 0 ? (
+            <div className="p-5 text-center space-y-3">
+              <div className="text-sm font-bold text-slate-700">
+                「{query.trim()}」に一致する結果が見つかりませんでした
+              </div>
+              <p className="text-xs text-slate-500">
+                問題番号（例：中間 問1-6、期末 問2-1）や用語・公式名で検索してみてください。
+              </p>
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {SEARCH_QUICK_HINTS.map((hint) => (
+                  <button
+                    key={hint}
+                    type="button"
+                    onClick={() => {
+                      setQuery(hint);
+                      setActiveIndex(0);
+                      setIsOpen(true);
+                      inputRef.current?.focus();
+                    }}
+                    className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {hint}
                   </button>
@@ -254,9 +291,14 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
             </div>
           ) : (
             <ul className="overflow-y-auto thin-scrollbar divide-y divide-slate-100">
-              {results.slice(0, 40).map((entry, idx) => {
+              {results.slice(0, 50).map((entry, idx) => {
                 const isSelected = idx === safeActiveIndex;
                 const kindInfo = KIND_META[entry.kind];
+                const examType = getExamTypeFromLabel(entry.numberLabel);
+                const numberBadgeCls =
+                  entry.kind === 'glossary'
+                    ? 'bg-purple-700 text-white'
+                    : getExamBadgeStyle(examType).numberBadgeClass;
                 return (
                   <li key={entry.id}>
                     <button
@@ -277,7 +319,9 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
                         >
                           {entry.chapterLabel}
                         </span>
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-navy-800 text-white text-[10px] font-bold shrink-0">
+                        <span
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${numberBadgeCls}`}
+                        >
                           {renderHighlightedText(entry.numberLabel, query)}
                         </span>
                         <span
@@ -294,9 +338,9 @@ export const SearchBox: React.FC<SearchBoxProps> = ({
                   </li>
                 );
               })}
-              {results.length > 40 && (
+              {results.length > 50 && (
                 <li className="px-3.5 py-2 text-center text-[11px] text-slate-500 bg-slate-50">
-                  上位40件を表示中（さらに絞り込むにはキーワードを追加してください）
+                  上位50件を表示中（さらに絞り込むにはキーワードを追加してください）
                 </li>
               )}
             </ul>

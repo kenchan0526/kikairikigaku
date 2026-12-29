@@ -13,7 +13,7 @@ const Chapter7Inner: React.FC = () => {
 
       <section
         id="ch7-guide"
-        className="scroll-mt-44 lg:scroll-mt-36 rounded-2xl bg-white border border-slate-200 shadow-sm p-5 text-xs sm:text-sm text-slate-700 leading-relaxed"
+        className="scroll-mt-48 lg:scroll-mt-40 rounded-2xl bg-white border border-slate-200 shadow-sm p-5 text-xs sm:text-sm text-slate-700 leading-relaxed"
       >
         <strong className="text-navy-900">この章の使い方：</strong>
         ヘッダー右上の「演習モード」を ON にすると、各カードの解答と重要語句チップがぼかされます。タップまたは Enter キーで個別に表示を確認できます。

@@ -105,7 +105,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   // ========== 第3章：2自由度系の力学モデルと運動方程式（問3-1〜3-11） ==========
   {
     id: 'q5-1',
-    numberBadge: '問3-1',
+    numberBadge: '期末 問3-1',
     title: '3ばね直列・2質点系（ばね伸びを座標とする立式）',
     typeTags: ['運動方程式', 'ラグランジュ', '行列形式'],
     sourceNote: '期末問題集 問3-1（図3-1）',
@@ -196,7 +196,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-2',
-    numberBadge: '問3-2',
+    numberBadge: '期末 問3-2',
     title: '発電機・防振ゴム・鉄板の上下振動モデル化',
     typeTags: ['モデル化', '作図', '防振ゴム'],
     sourceNote: '期末問題集 問3-2（図3-2）',
@@ -252,7 +252,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-3',
-    numberBadge: '問3-3',
+    numberBadge: '期末 問3-3',
     title: '転がり円柱 m₁ と台車 m₂ の減衰付き2自由度系',
     typeTags: ['運動方程式', '散逸エネルギ', '転がり'],
     sourceNote: '期末問題集 問3-3（図3-3）',
@@ -369,7 +369,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-4',
-    numberBadge: '問3-4',
+    numberBadge: '期末 問3-4',
     title: 'ばね付き台車と振り子（質量連成の解消）',
     typeTags: ['運動方程式', '質量連成', '座標変換'],
     sourceNote: '期末問題集 問3-4（図3-4）',
@@ -484,7 +484,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-5',
-    numberBadge: '問3-5',
+    numberBadge: '期末 問3-5',
     title: '転がり円板 2m と倒立棒・錘 m の2自由度系',
     typeTags: ['運動方程式', '転がり', 'ラグランジュ'],
     sourceNote: '期末問題集 問3-5（図3-5）',
@@ -570,7 +570,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-6',
-    numberBadge: '問3-6',
+    numberBadge: '期末 問3-6',
     title: 'ばねで結ばれた2本の倒立振り子棒',
     typeTags: ['運動方程式', 'ラグランジュ', '回転座標'],
     sourceNote: '期末問題集 問3-6（図3-6）',
@@ -642,7 +642,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-7',
-    numberBadge: '問3-7',
+    numberBadge: '期末 問3-7',
     title: '質量無視の台車と2ばね支持の倒立棒',
     typeTags: ['運動方程式', '質量連成', 'ラグランジュ'],
     sourceNote: '期末問題集 問3-7（図3-7）',
@@ -751,7 +751,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-8',
-    numberBadge: '問3-8',
+    numberBadge: '期末 問3-8',
     title: '天井2ばね・床1ばねで鉛直支持された円柱',
     typeTags: ['運動方程式', '剛性連成', 'ラグランジュ'],
     sourceNote: '期末問題集 問3-8（図3-8）',
@@ -829,7 +829,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-9',
-    numberBadge: '問3-9',
+    numberBadge: '期末 問3-9',
     title: '自由台車 A と壁ばね付き振り子 B',
     typeTags: ['運動方程式', '質量連成', '剛性連成'],
     sourceNote: '期末問題集 問3-9（図3-9）',
@@ -906,7 +906,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-10',
-    numberBadge: '問3-10',
+    numberBadge: '期末 問3-10',
     title: '長さ 2l の棒で結ばれた2おもり A・B（3ばね支持）',
     typeTags: ['運動方程式', '質量連成', '剛性連成'],
     sourceNote: '期末問題集 問3-10（図3-10）',
@@ -992,7 +992,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-11',
-    numberBadge: '問3-11',
+    numberBadge: '期末 問3-11',
     title: '2つの転がり円板 A・B の連成振動系',
     typeTags: ['運動方程式', '転がり', 'ラグランジュ'],
     sourceNote: '期末問題集 問3-11（図3-11）',
@@ -1078,7 +1078,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   // ========== 第4章：2自由度系の自由振動（問4-1〜4-6） ==========
   {
     id: 'q5-12',
-    numberBadge: '問4-1',
+    numberBadge: '期末 問4-1',
     title: '固有角振動数・固有モード・初期値応答（初期速度 0）',
     typeTags: ['固有値問題', '固有モード', '初期値問題'],
     sourceNote: '期末問題集 問4-1',
@@ -1178,7 +1178,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-13',
-    numberBadge: '問4-2',
+    numberBadge: '期末 問4-2',
     title: '固有角振動数・固有モード・初期値応答（初期変位 0）',
     typeTags: ['固有値問題', '固有モード', '初期値問題'],
     sourceNote: '期末問題集 問4-2',
@@ -1275,7 +1275,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-14',
-    numberBadge: '問4-3',
+    numberBadge: '期末 問4-3',
     title: '質量・剛性の両連成系の固有モードと初期値応答',
     typeTags: ['固有値問題', '固有モード', '初期値問題'],
     sourceNote: '期末問題集 問4-3',
@@ -1373,7 +1373,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-15',
-    numberBadge: '問4-4',
+    numberBadge: '期末 問4-4',
     title: '質量連成系の固有モードと初期変位応答',
     typeTags: ['固有値問題', '固有モード', '初期値問題'],
     sourceNote: '期末問題集 問4-4',
@@ -1467,7 +1467,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-16',
-    numberBadge: '問4-5',
+    numberBadge: '期末 問4-5',
     title: '自由水平面上の2質点系（重心座標と相対座標）',
     typeTags: ['半定系', '重心座標', '初期値問題'],
     sourceNote: '期末問題集 問4-5（図4-1）',
@@ -1605,7 +1605,7 @@ export const CH5_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q5-17',
-    numberBadge: '問4-6',
+    numberBadge: '期末 問4-6',
     title: 'ばねで結ばれた2つの転がり円柱の固有角振動数',
     typeTags: ['半定系', '転がり', '固有値問題'],
     sourceNote: '期末問題集 問4-6（図4-2）',

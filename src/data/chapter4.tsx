@@ -126,7 +126,7 @@ export const CH4_FLOWCHART_DIAGRAM = <DiagramCh4WhirlingResponse />;
 export const CH4_PROBLEMS: ProblemItem[] = [
   {
     id: 'q4-1',
-    numberBadge: '問2-1',
+    numberBadge: '期末 問2-1',
     title: '錘を取り付けた円板の剛性・偏心・危険速度・重心半径',
     typeTags: ['危険速度', '静たわみ', '重心応答'],
     sourceNote: '期末問題集 問2-1（図2-1）',
@@ -255,7 +255,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-2',
-    numberBadge: '問2-2',
+    numberBadge: '期末 問2-2',
     title: '円板の重力たわみと運動方程式の導出',
     typeTags: ['運動方程式', '危険速度', '静たわみ'],
     sourceNote: '期末問題集 問2-2（図2-2）',
@@ -380,7 +380,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-3',
-    numberBadge: '問2-3',
+    numberBadge: '期末 問2-3',
     title: '静たわみからの数値計算（剛性・偏心・危険速度・円運動半径）',
     typeTags: ['数値計算', '危険速度', '振幅'],
     sourceNote: '期末問題集 問2-3（図2-3）',
@@ -498,7 +498,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-4',
-    numberBadge: '問2-4',
+    numberBadge: '期末 問2-4',
     title: '2つの対称なおもりによるふれまわりの相殺条件',
     typeTags: ['運動方程式', '重ね合わせ', 'つり合い'],
     sourceNote: '期末問題集 問2-4（図2-4）',
@@ -632,7 +632,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-5',
-    numberBadge: '問2-5',
+    numberBadge: '期末 問2-5',
     title: '逆位相のふれまわり観測値から危険速度・軸剛性を逆算',
     typeTags: ['逆算', '位相判定', '危険速度'],
     sourceNote: '期末問題集 問2-5（図2-5）',
@@ -753,7 +753,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-6',
-    numberBadge: '問2-6',
+    numberBadge: '期末 問2-6',
     title: 'ラグランジュ方程式による偏心小球の運動方程式と剛性同定',
     typeTags: ['ラグランジュ', '危険速度', '剛性同定'],
     sourceNote: '期末問題集 問2-6（図2-6）',
@@ -876,7 +876,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-7',
-    numberBadge: '問2-7',
+    numberBadge: '期末 問2-7',
     title: '円柱回転体の2面修正（長さ 0.4 m）',
     typeTags: ['2面修正', '動つり合わせ', 'ベクトル'],
     sourceNote: '期末問題集 問2-7（図2-7）',
@@ -1000,7 +1000,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-8',
-    numberBadge: '問2-8',
+    numberBadge: '期末 問2-8',
     title: '円柱回転体の2面修正（長さ 0.8 m）',
     typeTags: ['2面修正', '動つり合わせ', 'ベクトル'],
     sourceNote: '期末問題集 問2-8（図2-8）',
@@ -1105,7 +1105,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-9',
-    numberBadge: '問2-9',
+    numberBadge: '期末 問2-9',
     title: 'おもり追加時の危険速度と2質量による静・偶不つり合い除去',
     typeTags: ['危険速度', '静不つり合い', '偶不つり合い'],
     sourceNote: '期末問題集 問2-9（図2-9）',
@@ -1223,7 +1223,7 @@ export const CH4_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q4-10',
-    numberBadge: '問2-10',
+    numberBadge: '期末 問2-10',
     title: '質量変更時の危険速度と非対称配置の2半径動つり合わせ',
     typeTags: ['危険速度', '静不つり合い', '偶不つり合い'],
     sourceNote: '期末問題集 問2-10（図2-10）',

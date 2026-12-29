@@ -144,7 +144,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
   // ======================== 中間問題集 第3章：調和外力応答 ========================
   {
     id: 'q3-1',
-    numberBadge: '問3-1',
+    numberBadge: '中間 問3-1',
     title: '2つのばねで挟まれた系の強制変位応答',
     typeTags: ['調和外力', '強制変位', '不減衰'],
     sourceNote: '中間問題集 問3-1（原本表記：図2-1）',
@@ -222,7 +222,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-2',
-    numberBadge: '問3-2',
+    numberBadge: '中間 問3-2',
     title: '天井ダンパ強制変位と振幅制限の減衰係数条件',
     typeTags: ['強制変位', 'ダッシュポット', '数値計算'],
     sourceNote: '中間問題集 問3-2（図3-2）',
@@ -331,7 +331,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-3',
-    numberBadge: '問3-3',
+    numberBadge: '中間 問3-3',
     title: '並列ばね・ダンパ＋強制変位系の応答と最大振幅',
     typeTags: ['調和外力', '強制変位', '最大振幅'],
     sourceNote: '中間問題集 問3-3（図3-3）',
@@ -427,7 +427,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-4',
-    numberBadge: '問3-4',
+    numberBadge: '中間 問3-4',
     title: '減衰1自由度系の固有値・共振振動数・最大振幅',
     typeTags: ['調和外力', '共振', '数値計算'],
     sourceNote: '中間問題集 問3-4（図3-4）',
@@ -518,7 +518,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-5',
-    numberBadge: '問3-5',
+    numberBadge: '中間 問3-5',
     title: '床振動計測装置（地震計モデル）の相対変位応答',
     typeTags: ['強制変位', '相対変位', '計測器'],
     sourceNote: '中間問題集 問3-5（図3-5）',
@@ -621,7 +621,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-6',
-    numberBadge: '問3-6',
+    numberBadge: '中間 問3-6',
     title: '上下2ダンパ構成の天井強制変位応答と減衰条件',
     typeTags: ['強制変位', '2ダンパ', '原本誤記注意'],
     sourceNote: '中間問題集 問3-6（図3-6）',
@@ -748,7 +748,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-7',
-    numberBadge: '問3-7',
+    numberBadge: '中間 問3-7',
     title: '定常振幅と減衰比からばね定数・共振振動数を逆算',
     typeTags: ['調和外力', '逆算', '数値計算'],
     sourceNote: '中間問題集 問3-7（図3-7）',
@@ -815,7 +815,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-8',
-    numberBadge: '問3-8',
+    numberBadge: '中間 問3-8',
     title: '不減衰・減衰時の振幅倍率から k と c を同定',
     typeTags: ['振幅倍率', '逆算', '数値計算'],
     sourceNote: '中間問題集 問3-8（図3-8）',
@@ -890,7 +890,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-9',
-    numberBadge: '問3-9',
+    numberBadge: '中間 問3-9',
     title: '正弦波状路面を一定速度で走行する1自由度系',
     typeTags: ['強制変位', '重ね合わせ', '振動伝達率'],
     sourceNote: '中間問題集 問3-9（図3-9）',
@@ -984,7 +984,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
   // ======================== 中間問題集 第4章：任意外力応答 ========================
   {
     id: 'q3-10',
-    numberBadge: '問4-1',
+    numberBadge: '中間 問4-1',
     title: '不減衰1自由度系のハンマー衝撃応答（インパルス）',
     typeTags: ['インパルス', '不減衰', '初期値'],
     sourceNote: '中間問題集 問4-1（図4-1）',
@@ -1050,7 +1050,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-11',
-    numberBadge: '問4-2',
+    numberBadge: '中間 問4-2',
     title: '減衰1自由度系のハンマー衝撃応答（不足減衰・過減衰）',
     typeTags: ['インパルス', '過減衰', '原本誤記注意'],
     sourceNote: '中間問題集 問4-2（図4-2・見出し抜け）',
@@ -1166,7 +1166,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-12',
-    numberBadge: '問4-3',
+    numberBadge: '中間 問4-3',
     title: 'インパルス応答波形から減衰比・固有角振動数を同定',
     typeTags: ['対数減衰率', '減衰比', '数値計算'],
     sourceNote: '中間問題集 問4-3（図4-3）',
@@ -1225,7 +1225,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-13',
-    numberBadge: '問4-4',
+    numberBadge: '中間 問4-4',
     title: '不減衰1自由度系の方形波1波応答（デュアメル積分）',
     typeTags: ['任意外力', '方形波', 'デュアメル積分'],
     sourceNote: '中間問題集 問4-4（図4-4）',
@@ -1282,7 +1282,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-14',
-    numberBadge: '問4-5',
+    numberBadge: '中間 問4-5',
     title: '不減衰1自由度系の三角波1波応答（デュアメル積分）',
     typeTags: ['任意外力', '三角波', 'デュアメル積分'],
     sourceNote: '中間問題集 問4-5（図4-5）',
@@ -1354,7 +1354,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-15',
-    numberBadge: '問4-6',
+    numberBadge: '中間 問4-6',
     title: '方形波終了後に物体が全く振動しない加振時間条件',
     typeTags: ['任意外力', 'ステップ波形', '原本誤記注意'],
     sourceNote: '中間問題集 問4-6（図4-6）',
@@ -1412,7 +1412,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
   // ======================== 中間問題集 第5章：振動力の伝達 ========================
   {
     id: 'q3-16',
-    numberBadge: '問5-1',
+    numberBadge: '中間 問5-1',
     title: '不減衰系の床強制変位とばね伝達力',
     typeTags: ['振動伝達', '強制変位', '不減衰'],
     sourceNote: '中間問題集 問5-1（図5-1）',
@@ -1480,7 +1480,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-17',
-    numberBadge: '問5-2',
+    numberBadge: '中間 問5-2',
     title: 'ばね強制変位から左壁ダッシュポットへ伝わる力 T_s',
     typeTags: ['振動伝達', '強制変位', '原本誤記注意'],
     sourceNote: '中間問題集 問5-2（図5-2）',
@@ -1552,7 +1552,7 @@ export const CH3_PROBLEMS: ProblemItem[] = [
 
   {
     id: 'q3-18',
-    numberBadge: '問5-3',
+    numberBadge: '中間 問5-3',
     title: 'ダンパ強制変位から左壁ばねへ伝わる力 T_f',
     typeTags: ['振動伝達', 'ダッシュポット', '強制変位'],
     sourceNote: '中間問題集 問5-3（図5-3）',

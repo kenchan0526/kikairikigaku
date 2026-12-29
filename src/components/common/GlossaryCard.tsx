@@ -46,21 +46,21 @@ const GlossaryCardInner: React.FC<GlossaryCardProps> = ({ item }) => {
   return (
     <article
       id={item.id}
-      className="scroll-mt-44 lg:scroll-mt-36 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden transition-shadow hover:shadow-md"
+      className="scroll-mt-48 lg:scroll-mt-40 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden transition-shadow hover:shadow-md"
     >
       <div className="p-4 sm:p-5 space-y-3.5">
         {/* 問題番号＋問い */}
-        <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
           <div className="flex items-start gap-2.5 min-w-0 flex-1">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-700 text-white font-bold text-xs shrink-0 mt-0.5">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-amber-700 text-white font-bold text-xs shrink-0 mt-0.5 whitespace-nowrap">
               {item.code}
             </span>
-            <div className="font-semibold text-slate-900 text-sm sm:text-base leading-relaxed">
+            <div className="font-semibold text-slate-900 text-sm sm:text-base leading-relaxed min-w-0 flex-1">
               {item.question}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:justify-end sm:shrink-0 max-w-full">
             <span
               className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${kindMeta.className}`}
             >

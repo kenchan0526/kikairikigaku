@@ -1,5 +1,14 @@
 import type { ReactNode } from 'react';
 
+/** 問題集の試験区分 */
+export type ExamWorkbookType = 'midterm' | 'final';
+
+/** 章ごとの問題集収録範囲 */
+export type ChapterExamScope = 'midterm' | 'final' | 'both';
+
+/** アプリ全体の問題集絞り込みモード */
+export type ExamFilterMode = 'all' | 'midterm' | 'final';
+
 /**
  * 機械力学 章識別子（全7章構成）
  */
@@ -71,6 +80,7 @@ export interface ChapterMeta {
   id: ChapterId;
   numberLabel: string;
   title: string;
+  examScope: ChapterExamScope;
   badgeBgClass: string;
   shortTitle?: string;
   bannerGradientClass: string;

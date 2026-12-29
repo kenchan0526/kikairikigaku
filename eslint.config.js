@@ -23,7 +23,11 @@ export default tseslint.config(
         'warn',
         {
           allowConstantExport: true,
-          allowExportNames: ['usePracticeMode', 'useReviewMark'],
+          allowExportNames: [
+            'usePracticeMode',
+            'useReviewMark',
+            'useExamFilter',
+          ],
         },
       ],
     },

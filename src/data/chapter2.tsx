@@ -116,7 +116,7 @@ export const CH2_FLOWCHART_STEPS: FlowchartStep[] = [
 export const CH2_PROBLEMS: ProblemItem[] = [
   {
     id: 'q2-1',
-    numberBadge: '問2-1',
+    numberBadge: '中間 問2-1',
     title: '逆回転ローラ上の板の摩擦による単振動',
     typeTags: ['運動方程式', '動摩擦', '固有角振動数'],
     sourceNote: '中間問題集 問2-1（図2-1）',
@@ -215,7 +215,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-2',
-    numberBadge: '問2-2',
+    numberBadge: '中間 問2-2',
     title: '滑車経由の鉛直ばねと縁ばねを持つ転がり円板',
     typeTags: ['FBD', '等価質量', '等価剛性', 'ラグランジュ'],
     sourceNote: '中間問題集 問2-2（図2-2）',
@@ -343,7 +343,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-3',
-    numberBadge: '問2-3',
+    numberBadge: '中間 問2-3',
     title: 'ばねで支えた半球容器付き鉛直棒の安定条件と固有角振動数',
     typeTags: ['安定条件', 'ラグランジュ', '微小近似'],
     sourceNote: '中間問題集 問2-3（図2-3）',
@@ -462,7 +462,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-4',
-    numberBadge: '問2-4',
+    numberBadge: '中間 問2-4',
     title: '斜面上を滑らずに転がるばね付き円柱の振動',
     typeTags: ['斜面転がり', 'ラグランジュ', '等価剛性'],
     sourceNote: '中間問題集 問2-4（図2-4）',
@@ -570,7 +570,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-5',
-    numberBadge: '問2-5',
+    numberBadge: '中間 問2-5',
     title: '転がり円板 A と滑車吊り下げおもり B の固有角振動数',
     typeTags: ['等価剛性', '等価質量', '固有角振動数'],
     sourceNote: '中間問題集 問2-5（図2-5）',
@@ -662,7 +662,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-6',
-    numberBadge: '問2-6',
+    numberBadge: '中間 問2-6',
     title: 'L字型アーム先端の2質量とばね系の固有角振動数',
     typeTags: ['等価剛性', '等価質量', '微小回転'],
     sourceNote: '中間問題集 問2-6（図2-6）',
@@ -747,7 +747,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-7',
-    numberBadge: '問2-7',
+    numberBadge: '中間 問2-7',
     title: '振幅比 1/10 から減衰比・減衰係数・減衰固有角振動数を算出',
     typeTags: ['数値計算', '対数減衰率', '単位注意'],
     sourceNote: '中間問題集 問2-7（図2-7）',
@@ -855,7 +855,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-8',
-    numberBadge: '問2-8',
+    numberBadge: '中間 問2-8',
     title: '並列減衰系とオフセット接続の転がり円板の減衰振動',
     typeTags: ['運動方程式', '減衰比', '減衰固有角振動数'],
     sourceNote: '中間問題集 問2-8（図2-8）',
@@ -995,7 +995,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-9',
-    numberBadge: '問2-9',
+    numberBadge: '中間 問2-9',
     title: '水槽内で粘性抵抗を受ける単振り子の減衰固有角振動数',
     typeTags: ['単振り子', '減衰固有角振動数', '微小振動'],
     sourceNote: '中間問題集 問2-9（図2-9）',
@@ -1051,7 +1051,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-10',
-    numberBadge: '問2-10',
+    numberBadge: '中間 問2-10',
     title: '回転棒のばね・ダンパ配置と入れ替え時の過減衰応答',
     typeTags: ['数値計算', '過減衰', '符号誤記注記'],
     sourceNote: '中間問題集 問2-10（図2-10）',
@@ -1217,7 +1217,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-11',
-    numberBadge: '問2-11',
+    numberBadge: '中間 問2-11',
     title: '空気抵抗を受ける単振り子の減衰比と抵抗比例定数',
     typeTags: ['単振り子', '数値計算', '対数減衰率'],
     sourceNote: '中間問題集 問2-11（図2-11）',
@@ -1326,7 +1326,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-12',
-    numberBadge: '問2-12',
+    numberBadge: '中間 問2-12',
     title: '観測された減衰自由振動波形から ω_n と減衰係数 c を逆算',
     typeTags: ['係数比較', '逆問題', '不減衰固有角振動数'],
     sourceNote: '中間問題集 問2-12（図2-12）',
@@ -1412,7 +1412,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-13',
-    numberBadge: '問2-13',
+    numberBadge: '中間 問2-13',
     title: '過減衰・不足減衰・臨界減衰の3パターンの自由振動応答',
     typeTags: ['過減衰', '不足減衰', '臨界減衰', '数値計算'],
     sourceNote: '中間問題集 問2-13（図2-13）',
@@ -1515,7 +1515,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-14',
-    numberBadge: '問2-14',
+    numberBadge: '中間 問2-14',
     title: '両壁並列のばね・ダンパ系の減衰自由振動応答',
     typeTags: ['並列合成', '数値計算', '不足減衰'],
     sourceNote: '中間問題集 問2-14（図2-14）',
@@ -1599,7 +1599,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-15',
-    numberBadge: '問2-15',
+    numberBadge: '中間 問2-15',
     title: '回転棒と鉛直案内質量 2m の連成振動系の運動方程式と減衰比',
     typeTags: ['ラグランジュ', '連成拘束', '減衰比'],
     sourceNote: '中間問題集 問2-15（図2-15）',
@@ -1679,7 +1679,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-16',
-    numberBadge: '問2-16',
+    numberBadge: '中間 問2-16',
     title: '支点で回転する長さ 3l のてこリンク減衰振動系',
     typeTags: ['ラグランジュ', '散逸エネルギ', '減衰固有角振動数'],
     sourceNote: '中間問題集 問2-16（図2-16）',
@@ -1756,7 +1756,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-17',
-    numberBadge: '期末1-1',
+    numberBadge: '期末 問1-1',
     title: 'ばね・ダンパで支えた倒立振子の安定条件と減衰比',
     typeTags: ['期末問題', '倒立振子', '安定条件'],
     sourceNote: '期末問題集 問1-1（図1-1）',
@@ -1853,7 +1853,7 @@ export const CH2_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q2-18',
-    numberBadge: '期末1-2',
+    numberBadge: '期末 問1-2',
     title: 'ばね・ダンパのクッション付き物体の落下衝撃応答',
     typeTags: ['期末問題', '落下衝撃', '非同次方程式'],
     sourceNote: '期末問題集 問1-2（図1-2）',

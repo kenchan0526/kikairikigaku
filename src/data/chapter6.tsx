@@ -105,7 +105,7 @@ export const CH6_FLOWCHART_STEPS: FlowchartStep[] = [
 export const CH6_PROBLEMS: ProblemItem[] = [
   {
     id: 'q6-1',
-    numberBadge: '問5-1',
+    numberBadge: '期末 問5-1',
     title: '2自由度強制振動系の共振曲線と位相遅れ図',
     typeTags: ['共振曲線', '位相遅れ', '反共振', '作図'],
     sourceNote: '期末問題集 問5-1（図5-1）',
@@ -213,7 +213,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-2',
-    numberBadge: '問5-2',
+    numberBadge: '期末 問5-2',
     title: '両端固定の2質点系における逆向き調和外力と反共振',
     typeTags: ['運動方程式', '行列形式', '反共振'],
     sourceNote: '期末問題集 問5-2（図5-2）',
@@ -314,7 +314,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-3',
-    numberBadge: '問5-3',
+    numberBadge: '期末 問5-3',
     title: '片端固定2質点系の固有モードと床強制変位による反共振',
     typeTags: ['固有振動数', '固有モード', '強制変位', '反共振'],
     sourceNote: '期末問題集 問5-3（図5-3）',
@@ -435,7 +435,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-4',
-    numberBadge: '問5-4',
+    numberBadge: '期末 問5-4',
     title: 'ばねと壁の間に付加系を挿入した2自由度系の反共振',
     typeTags: ['運動方程式', '共振', '反共振'],
     sourceNote: '期末問題集 問5-4（図5-4）',
@@ -540,7 +540,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-5',
-    numberBadge: '問5-5',
+    numberBadge: '期末 問5-5',
     title: '可動壁で加振される台車と振り子小球の2自由度系',
     typeTags: ['ラグランジュ', '強制変位', '反共振', '動吸振器'],
     sourceNote: '期末問題集 問5-5（図5-5）',
@@ -678,7 +678,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-6',
-    numberBadge: '問5-6',
+    numberBadge: '期末 問5-6',
     title: '転がり円柱の上端ばね加振と振り子小球の2自由度系',
     typeTags: ['転がり', 'ラグランジュ', '振幅比', '反共振'],
     sourceNote: '期末問題集 問5-6（図5-6）',
@@ -802,7 +802,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-7',
-    numberBadge: '問5-7',
+    numberBadge: '期末 問5-7',
     title: '数値行列の固有値・固有モードと反共振振動数（対角質量行列）',
     typeTags: ['固有値', '固有モード', '反共振', '数値計算'],
     sourceNote: '期末問題集 問5-7',
@@ -899,7 +899,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-8',
-    numberBadge: '問5-8',
+    numberBadge: '期末 問5-8',
     title: '非対角質量行列の固有値・固有モードと強制振動振幅（ω = 2）',
     typeTags: ['固有値', '固有モード', '強制振幅', '動的連成'],
     sourceNote: '期末問題集 問5-8',
@@ -1000,7 +1000,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-9',
-    numberBadge: '問5-9',
+    numberBadge: '期末 問5-9',
     title: '非対角質量行列と逆向き外力 [P₀, −P₀]ᵀ による両座標の反共振',
     typeTags: ['固有値', '固有モード', '反共振', '符号注意'],
     sourceNote: '期末問題集 問5-9',
@@ -1121,7 +1121,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-10',
-    numberBadge: '問5-10',
+    numberBadge: '期末 問5-10',
     title: '非対角質量行列と逆向き外力 [80, −80]ᵀ の強制振動振幅（ω = 3）',
     typeTags: ['固有値', '固有モード', '強制振幅', '動的連成'],
     sourceNote: '期末問題集 問5-10',
@@ -1219,7 +1219,7 @@ export const CH6_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q6-11',
-    numberBadge: '問6-1',
+    numberBadge: '期末 問6-1',
     title: '定点理論による粘性減衰付き動吸振器の最適同調・最適減衰設計',
     typeTags: ['動吸振器', '定点理論', '最適同調', '最適減衰'],
     sourceNote: '期末問題集 問6-1（図6-1）／ 第14回補足資料 p.12〜13',

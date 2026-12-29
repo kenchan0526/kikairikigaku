@@ -2,10 +2,13 @@ import React from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { ChapterId } from '../../types/content';
 import { CHAPTERS_META } from '../../data/chaptersMeta';
+import { useExamFilter } from '../../context/ExamFilterContext';
+import { chapterMatchesExamFilter } from '../../utils/examFilter';
 
 export interface ChapterNavFooterProps {
   activeChapterId: ChapterId;
   onSelectChapter: (id: ChapterId) => void;
+  onPrefetchChapter?: (id: ChapterId) => void;
 }
 
 /**
@@ -14,12 +17,20 @@ export interface ChapterNavFooterProps {
 export const ChapterNavFooter: React.FC<ChapterNavFooterProps> = ({
   activeChapterId,
   onSelectChapter,
+  onPrefetchChapter,
 }) => {
-  const currentIndex = CHAPTERS_META.findIndex((c) => c.id === activeChapterId);
-  const prevChapter = currentIndex > 0 ? CHAPTERS_META[currentIndex - 1] : null;
+  const { examFilter } = useExamFilter();
+  const visibleChapters = CHAPTERS_META.filter((c) =>
+    chapterMatchesExamFilter(c, examFilter)
+  );
+  const currentIndex = visibleChapters.findIndex(
+    (c) => c.id === activeChapterId
+  );
+  const prevChapter =
+    currentIndex > 0 ? visibleChapters[currentIndex - 1] : null;
   const nextChapter =
-    currentIndex >= 0 && currentIndex < CHAPTERS_META.length - 1
-      ? CHAPTERS_META[currentIndex + 1]
+    currentIndex >= 0 && currentIndex < visibleChapters.length - 1
+      ? visibleChapters[currentIndex + 1]
       : null;
 
   const handleNavigate = (targetId: ChapterId) => {
@@ -35,6 +46,9 @@ export const ChapterNavFooter: React.FC<ChapterNavFooterProps> = ({
         <button
           type="button"
           onClick={() => handleNavigate(prevChapter.id)}
+          onMouseEnter={() => onPrefetchChapter?.(prevChapter.id)}
+          onFocus={() => onPrefetchChapter?.(prevChapter.id)}
+          onTouchStart={() => onPrefetchChapter?.(prevChapter.id)}
           className="group flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-300 hover:bg-blue-50/30 transition-all text-left cursor-pointer"
         >
           <div className="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-blue-100 text-slate-600 group-hover:text-blue-700 flex items-center justify-center shrink-0 transition-colors">
@@ -57,6 +71,9 @@ export const ChapterNavFooter: React.FC<ChapterNavFooterProps> = ({
         <button
           type="button"
           onClick={() => handleNavigate(nextChapter.id)}
+          onMouseEnter={() => onPrefetchChapter?.(nextChapter.id)}
+          onFocus={() => onPrefetchChapter?.(nextChapter.id)}
+          onTouchStart={() => onPrefetchChapter?.(nextChapter.id)}
           className="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-blue-300 hover:bg-blue-50/30 transition-all text-right cursor-pointer"
         >
           <div className="min-w-0 flex-1">

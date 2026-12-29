@@ -278,6 +278,9 @@ const FormulaSheetViewInner: React.FC<FormulaSheetViewProps> = ({
               />
               <span>章ごとに改ページして印刷（推奨）</span>
             </label>
+            <p className="text-[11px] text-teal-100/90 leading-snug lg:text-right px-1">
+              ※全6章をまとめて印刷します（上のチェックで章ごとの改ページを切替）
+            </p>
             {isIosPwa && (
               <p className="text-[11px] text-teal-200/95 leading-snug lg:text-right px-1">
                 ※ホーム画面PWAではiOS仕様によりSafari経由で印刷します

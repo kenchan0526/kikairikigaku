@@ -96,7 +96,7 @@ export const CH1_FLOWCHART_STEPS: FlowchartStep[] = [
 export const CH1_PROBLEMS: ProblemItem[] = [
   {
     id: 'q1-1',
-    numberBadge: '問1-1',
+    numberBadge: '中間 問1-1',
     title: '建物の屋根の揺れの力学モデル化',
     typeTags: ['モデル化', '作図'],
     sourceNote: '中間問題集 問1-1 ／ 第1回スライド p.9',
@@ -144,7 +144,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-2',
-    numberBadge: '問1-2',
+    numberBadge: '中間 問1-2',
     title: '摩擦ダンパ付き1自由度系の運動方程式',
     typeTags: ['運動方程式', '摩擦ダンパ'],
     sourceNote: '中間問題集 問1-2（図1-1）',
@@ -204,7 +204,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-3',
-    numberBadge: '問1-3',
+    numberBadge: '中間 問1-3',
     title: '転がり円板 A と滑車・おもり B の等価質量',
     typeTags: ['等価質量', '拘束条件', '転がり'],
     sourceNote: '中間問題集 問1-3（図1-2）',
@@ -313,7 +313,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-4',
-    numberBadge: '問1-4',
+    numberBadge: '中間 問1-4',
     title: '中心下方 a にばね接続された転がり円柱',
     typeTags: ['等価質量', '等価剛性', '転がり'],
     sourceNote: '中間問題集 問1-4（図1-3）',
@@ -392,7 +392,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-5',
-    numberBadge: '問1-5',
+    numberBadge: '中間 問1-5',
     title: '回転ジョイント固定の円板と滑らかな床の物体',
     typeTags: ['等価質量', '等価剛性', '回転固定'],
     sourceNote: '中間問題集 問1-5（図1-4）',
@@ -478,7 +478,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-6',
-    numberBadge: '問1-6',
+    numberBadge: '中間 問1-6',
     title: '段差のある床上の2つの転がり円柱 A・B',
     typeTags: ['等価剛性', '等価質量', '連成拘束'],
     sourceNote: '中間問題集 問1-6（図1-5）',
@@ -575,7 +575,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-7',
-    numberBadge: '問1-7',
+    numberBadge: '中間 問1-7',
     title: '天井ばね・左壁ダッシュポット付き転がり円板',
     typeTags: ['運動方程式', '散逸エネルギ', 'ラグランジュ'],
     sourceNote: '中間問題集 問1-7（図1-6）',
@@ -645,7 +645,7 @@ export const CH1_PROBLEMS: ProblemItem[] = [
   },
   {
     id: 'q1-8',
-    numberBadge: '問1-8',
+    numberBadge: '中間 問1-8',
     title: '3小球・棒・3ばねによる3自由度系の運動方程式',
     typeTags: ['多自由度', 'ラグランジュ', '内分点'],
     sourceNote: '中間問題集 問1-8（図1-7）',

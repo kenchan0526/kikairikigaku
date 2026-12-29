@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import { AlertTriangle, Eye, EyeOff } from 'lucide-react';
 import type { ProblemItem, StepAccentColor } from '../../types/content';
 import { usePracticeMode } from '../../context/PracticeModeContext';
+import { ProblemAnswerRevealContext } from '../../context/ProblemAnswerRevealContext';
+import {
+  getExamBadgeStyle,
+  getExamTypeFromLabel,
+} from '../../utils/examFilter';
 import { AnswerBox } from './AnswerBox';
 import { ReviewMarkButton } from './ReviewMarkButton';
 
@@ -96,26 +101,40 @@ const ProblemCardInner: React.FC<ProblemCardProps> = ({ problem }) => {
   const isEverythingRevealed =
     (problem.steps.length === 0 || isAllStepsRevealed) && isAnswerRevealed;
 
+  const isAnswerHidden = isPracticeMode && !isAnswerRevealed;
+  const examType = getExamTypeFromLabel(problem.numberBadge);
+  const examStyle = getExamBadgeStyle(examType);
+
   const hasDiagram = Boolean(problem.diagram);
   const isStackedDiagram = problem.diagramLayout === 'stacked';
 
   return (
-    <article
-      id={problem.id}
-      className="scroll-mt-44 lg:scroll-mt-36 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
-    >
-      {/* 1. カードヘッダー */}
-      <header className="bg-navy-50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-          <span className="inline-flex items-center px-3 py-1 rounded-lg bg-navy-800 text-white font-bold text-xs sm:text-sm shrink-0">
-            {problem.numberBadge}
-          </span>
-          <h3 className="font-bold text-navy-900 text-base sm:text-lg leading-snug">
-            {problem.title}
-          </h3>
-        </div>
+    <ProblemAnswerRevealContext.Provider value={isAnswerHidden}>
+      <article
+        id={problem.id}
+        className="scroll-mt-48 lg:scroll-mt-40 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
+      >
+        {/* 1. カードヘッダー */}
+        <header className="bg-navy-50 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+            <span
+              className={`inline-flex items-center px-2.5 sm:px-3 py-1 rounded-lg font-bold text-xs sm:text-sm shrink-0 whitespace-nowrap ${examStyle.numberBadgeClass}`}
+            >
+              {problem.numberBadge}
+            </span>
+            {examType && (
+              <span
+                className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border shrink-0 whitespace-nowrap ${examStyle.tagClass}`}
+              >
+                {examStyle.label}
+              </span>
+            )}
+            <h3 className="font-bold text-navy-900 text-base sm:text-lg leading-snug min-w-0">
+              {problem.title}
+            </h3>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
           {problem.sourceNote && (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200">
               {problem.sourceNote}
@@ -334,12 +353,33 @@ const ProblemCardInner: React.FC<ProblemCardProps> = ({ problem }) => {
           >
             {problem.answerContent}
           </AnswerBox>
-          {problem.supplementaryAnswer && (
-            <div>{problem.supplementaryAnswer}</div>
-          )}
+          {problem.supplementaryAnswer &&
+            (isAnswerHidden ? (
+              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                  演習モード中：参考図・補足解説は非表示です
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateReveal((s) => ({
+                      ...s,
+                      answerRevealed: true,
+                    }))
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                >
+                  <Eye className="w-3.5 h-3.5 shrink-0" />
+                  <span>解答・参考図を表示</span>
+                </button>
+              </div>
+            ) : (
+              <div>{problem.supplementaryAnswer}</div>
+            ))}
         </div>
       </div>
     </article>
+    </ProblemAnswerRevealContext.Provider>
   );
 };
 

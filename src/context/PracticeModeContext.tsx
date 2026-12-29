@@ -34,6 +34,8 @@ interface PracticeModeContextValue {
   togglePracticeMode: () => void;
   /** 演習モードを明示的に設定する */
   setPracticeMode: (enabled: boolean) => void;
+  /** すでにONの場合も含め、演習モードをONにして全解答・ステップを未開示へリセットする */
+  startPracticeSession: () => void;
   /** OFF→ON切り替えのたびにインクリメントされるリセット世代キー */
   resetGeneration: number;
 }
@@ -74,14 +76,26 @@ export const PracticeModeProvider: React.FC<{ children: React.ReactNode }> = ({
     });
   }, []);
 
+  const startPracticeSession = useCallback(() => {
+    setIsPracticeMode(true);
+    setResetGeneration((gen) => gen + 1);
+  }, []);
+
   const value = useMemo<PracticeModeContextValue>(
     () => ({
       isPracticeMode,
       togglePracticeMode,
       setPracticeMode,
+      startPracticeSession,
       resetGeneration,
     }),
-    [isPracticeMode, togglePracticeMode, setPracticeMode, resetGeneration]
+    [
+      isPracticeMode,
+      togglePracticeMode,
+      setPracticeMode,
+      startPracticeSession,
+      resetGeneration,
+    ]
   );
 
   return (

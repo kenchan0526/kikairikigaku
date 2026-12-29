@@ -369,30 +369,54 @@ const StepGuidePageInner: React.FC<StepGuidePageProps> = ({
             </button>
 
             {/* 印刷対象切替 */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1.5 bg-white/10 p-1 rounded-xl border border-white/15">
-              <button
-                type="button"
-                onClick={() => setPrintScope('current')}
-                disabled={selectedFieldId === 'all'}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                  effectivePrintScope === 'current'
-                    ? 'bg-white text-indigo-950 shadow-sm'
-                    : 'text-slate-200 hover:bg-white/10'
-                }`}
-              >
-                現在表示中の分野を印刷
-              </button>
-              <button
-                type="button"
-                onClick={() => setPrintScope('all')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                  effectivePrintScope === 'all'
-                    ? 'bg-white text-indigo-950 shadow-sm'
-                    : 'text-slate-200 hover:bg-white/10'
-                }`}
-              >
-                全{STEP_GUIDE_FIELDS.length}分野をまとめて印刷
-              </button>
+            <div className="flex flex-col items-stretch lg:items-end gap-1">
+              <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1.5 bg-white/10 p-1 rounded-xl border border-white/15">
+                <span
+                  className="inline-flex"
+                  title={
+                    selectedFieldId === 'all'
+                      ? '下の分野タブで分野を選ぶと印刷できます'
+                      : undefined
+                  }
+                >
+                  <button
+                    type="button"
+                    onClick={() => setPrintScope('current')}
+                    disabled={selectedFieldId === 'all'}
+                    aria-describedby={
+                      selectedFieldId === 'all'
+                        ? 'step-guide-print-disabled-note'
+                        : undefined
+                    }
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                      effectivePrintScope === 'current'
+                        ? 'bg-white text-indigo-950 shadow-sm'
+                        : 'text-slate-200 hover:bg-white/10'
+                    }`}
+                  >
+                    現在表示中の分野を印刷
+                  </button>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPrintScope('all')}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                    effectivePrintScope === 'all'
+                      ? 'bg-white text-indigo-950 shadow-sm'
+                      : 'text-slate-200 hover:bg-white/10'
+                  }`}
+                >
+                  全{STEP_GUIDE_FIELDS.length}分野をまとめて印刷
+                </button>
+              </div>
+              {selectedFieldId === 'all' && (
+                <p
+                  id="step-guide-print-disabled-note"
+                  className="text-[11px] text-indigo-200/95 leading-snug lg:text-right px-1"
+                >
+                  ※下のタブで分野を選ぶと「現在表示中の分野を印刷」が有効になります
+                </p>
+              )}
             </div>
 
             <label className="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none px-1">

@@ -1,7 +1,7 @@
 {
   "name": "kikairikigaku-study-app",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.2.0",
   "description": "2026年度 機械力学および演習 試験対策 Webアプリ（オフライン対応PWA・KaTeX・演習モード・A4印刷対応）",
   "type": "module",
   "scripts": {

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollableSvgBox } from '../common/ScrollableSvgBox';
+import { useProblemAnswerHidden } from '../../context/ProblemAnswerRevealContext';
 
 /** 軸受記号（両端単純支持の蝶ネクタイ型三角形） */
 const BearingIcon: React.FC<{ cx: number; cy: number; scale?: number }> = ({
@@ -477,51 +478,57 @@ export const Diagram2_4: React.FC = () => (
 );
 
 /** 問2-5 問題図：錘と円板中心の逆位相位置関係 */
-export const Diagram2_5: React.FC = () => (
-  <svg
-    viewBox="0 0 280 235"
-    className="w-full max-w-[280px] h-auto"
-    role="img"
-    aria-label="図2-5：320rad/s回転時の錘と円板中心の逆位相位置関係"
-  >
-    {/* x-y 軸 */}
-    <line x1="30" y1="125" x2="255" y2="125" stroke="#1e293b" strokeWidth="1.7" markerEnd="url(#arrow)" />
-    <line x1="138" y1="218" x2="138" y2="18" stroke="#1e293b" strokeWidth="1.7" markerEnd="url(#arrow)" />
-    <text x="260" y="129" fontSize="13" fontStyle="italic" fontWeight="700" fill="#1e293b">x</text>
-    <text x="133" y="12" fontSize="13" fontStyle="italic" fontWeight="700" fill="#1e293b">y</text>
+export const Diagram2_5: React.FC = () => {
+  const isAnswerHidden = useProblemAnswerHidden();
 
-    {/* ふれまわり軌跡（円板中心） */}
-    <circle cx="138" cy="125" r="24" fill="none" stroke="#2563eb" strokeWidth="1.3" strokeDasharray="4 3" />
+  return (
+    <svg
+      viewBox="0 0 280 235"
+      className="w-full max-w-[280px] h-auto"
+      role="img"
+      aria-label="図2-5：320rad/s回転時の錘と円板中心の位置関係"
+    >
+      {/* x-y 軸 */}
+      <line x1="30" y1="125" x2="255" y2="125" stroke="#1e293b" strokeWidth="1.7" markerEnd="url(#arrow)" />
+      <line x1="138" y1="218" x2="138" y2="18" stroke="#1e293b" strokeWidth="1.7" markerEnd="url(#arrow)" />
+      <text x="260" y="129" fontSize="13" fontStyle="italic" fontWeight="700" fill="#1e293b">x</text>
+      <text x="133" y="12" fontSize="13" fontStyle="italic" fontWeight="700" fill="#1e293b">y</text>
 
-    {/* 円板（中心が右上第1象限へ変位） */}
-    <circle cx="155" cy="108" r="68" fill="#f8fafc" fillOpacity="0.6" stroke="#1e293b" strokeWidth="2" />
+      {/* ふれまわり軌跡（円板中心） */}
+      <circle cx="138" cy="125" r="24" fill="none" stroke="#2563eb" strokeWidth="1.3" strokeDasharray="4 3" />
 
-    {/* 原点から円板中心を通って錘への線 */}
-    <line x1="107" y1="156" x2="155" y2="108" stroke="#475569" strokeWidth="1.4" strokeDasharray="3 2" />
+      {/* 円板（中心が右上第1象限へ変位） */}
+      <circle cx="155" cy="108" r="68" fill="#f8fafc" fillOpacity="0.6" stroke="#1e293b" strokeWidth="2" />
 
-    {/* 原点 O */}
-    <circle cx="138" cy="125" r="3" fill="#1e293b" />
-    <text x="122" y="138" fontSize="11.5" fontWeight="700" fill="#1e293b">O</text>
+      {/* 原点から円板中心を通って錘への線 */}
+      <line x1="107" y1="156" x2="155" y2="108" stroke="#475569" strokeWidth="1.4" strokeDasharray="3 2" />
 
-    {/* 円板中心 S */}
-    <circle cx="155" cy="108" r="4" fill="#2563eb" />
-    <line x1="155" y1="108" x2="205" y2="52" stroke="#2563eb" strokeWidth="1.2" />
-    <text x="208" y="50" fontSize="11.5" fontWeight="700" fill="#1e40af">円板中心 S</text>
+      {/* 原点 O */}
+      <circle cx="138" cy="125" r="3" fill="#1e293b" />
+      <text x="122" y="138" fontSize="11.5" fontWeight="700" fill="#1e293b">O</text>
 
-    {/* 錘（第3象限＝逆位相側） */}
-    <circle cx="107" cy="156" r="5.5" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" />
-    <line x1="107" y1="156" x2="62" y2="184" stroke="#dc2626" strokeWidth="1.2" />
-    <text x="22" y="196" fontSize="11.5" fontWeight="700" fill="#991b1b">錘 (0.01 kg)</text>
+      {/* 円板中心 S */}
+      <circle cx="155" cy="108" r="4" fill="#2563eb" />
+      <line x1="155" y1="108" x2="205" y2="52" stroke="#2563eb" strokeWidth="1.2" />
+      <text x="208" y="50" fontSize="11.5" fontWeight="700" fill="#1e40af">円板中心 S</text>
 
-    {/* 円板ラベル */}
-    <line x1="205" y1="156" x2="225" y2="176" stroke="#475569" strokeWidth="1.2" />
-    <text x="226" y="188" fontSize="11.5" fill="#334155">円板</text>
+      {/* 錘（第3象限＝逆位相側） */}
+      <circle cx="107" cy="156" r="5.5" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" />
+      <line x1="107" y1="156" x2="62" y2="184" stroke="#dc2626" strokeWidth="1.2" />
+      <text x="22" y="196" fontSize="11.5" fontWeight="700" fill="#991b1b">錘 (0.01 kg)</text>
 
-    <text x="138" y="229" fontSize="11" fill="#475569" textAnchor="middle">
-      錘と円板中心が原点 O を挟んで反対側 → ω &gt; ωₙ
-    </text>
-  </svg>
-);
+      {/* 円板ラベル */}
+      <line x1="205" y1="156" x2="225" y2="176" stroke="#475569" strokeWidth="1.2" />
+      <text x="226" y="188" fontSize="11.5" fill="#334155">円板</text>
+
+      {!isAnswerHidden && (
+        <text x="138" y="229" fontSize="11" fill="#475569" textAnchor="middle">
+          錘と円板中心が原点 O を挟んで反対側 → ω &gt; ωₙ
+        </text>
+      )}
+    </svg>
+  );
+};
 
 /** 問2-6 問題図：z軸回転軸＋長さdの棒＋小球A(m) */
 export const Diagram2_6: React.FC = () => (
